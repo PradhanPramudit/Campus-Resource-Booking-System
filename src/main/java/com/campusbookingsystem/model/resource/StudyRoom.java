@@ -1,0 +1,109 @@
+package com.campusbookingsystem.model.resource;
+
+import com.campusbookingsystem.model.enums.ResourceStatus;
+import com.campusbookingsystem.model.enums.ResourceType;
+
+/**
+ * Represents a study room campus resource.
+ *
+ * <p>A study room is a bookable space intended for individual or group
+ * academic work.  In addition to the base fields inherited from
+ * {@link CampusResource}, a study room tracks whether a projector is
+ * available in the room.</p>
+ *
+ * @author  IIMS Development Team
+ * @version 2.0-SNAPSHOT (Phase 2)
+ */
+public class StudyRoom extends CampusResource {
+
+    // -------------------------------------------------------------------------
+    // StudyRoom-specific field
+    // -------------------------------------------------------------------------
+
+    /**
+     * Indicates whether the study room is equipped with a projector.
+     * {@code true} if a projector is present; {@code false} otherwise.
+     */
+    private boolean hasProjector;
+
+    // -------------------------------------------------------------------------
+    // Constructors
+    // -------------------------------------------------------------------------
+
+    /**
+     * Default no-argument constructor.
+     * Sets the inherited resource type to {@link ResourceType#STUDY_ROOM}.
+     */
+    public StudyRoom() {
+        super();
+        setResourceType(ResourceType.STUDY_ROOM);
+    }
+
+    /**
+     * Parameterized constructor that delegates to {@link CampusResource} and
+     * enforces the {@link ResourceType#STUDY_ROOM} resource type.
+     *
+     * @param resourceId   unique system-generated resource ID
+     * @param resourceName human-readable room name
+     * @param location     building and room/floor description
+     * @param capacity     maximum number of occupants
+     * @param bookingRules free-text usage/booking policies
+     * @param status       current {@link ResourceStatus}
+     * @param hasProjector {@code true} if a projector is installed in the room
+     */
+    public StudyRoom(String resourceId,
+                     String resourceName,
+                     String location,
+                     int capacity,
+                     String bookingRules,
+                     ResourceStatus status,
+                     boolean hasProjector) {
+        super(resourceId, resourceName, location, capacity, bookingRules,
+              status, ResourceType.STUDY_ROOM);
+        this.hasProjector = hasProjector;
+    }
+
+    // -------------------------------------------------------------------------
+    // Getter / Setter
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns {@code true} if the study room has a projector.
+     *
+     * @return projector availability flag
+     */
+    public boolean isHasProjector() {
+        return hasProjector;
+    }
+
+    /**
+     * Sets the projector availability flag.
+     *
+     * @param hasProjector {@code true} if a projector is installed
+     */
+    public void setHasProjector(boolean hasProjector) {
+        this.hasProjector = hasProjector;
+    }
+
+    // -------------------------------------------------------------------------
+    // Object overrides
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns a human-readable representation of this study room.
+     *
+     * @return a formatted string including all inherited and own fields
+     */
+    @Override
+    public String toString() {
+        return "StudyRoom{" +
+                "resourceId='"     + getResourceId()   + '\'' +
+                ", resourceName='" + getResourceName() + '\'' +
+                ", location='"     + getLocation()     + '\'' +
+                ", capacity="      + getCapacity()     +
+                ", status="        + getStatus()       +
+                ", resourceType="  + getResourceType() +
+                ", hasProjector="  + hasProjector      +
+                '}';
+    }
+}
