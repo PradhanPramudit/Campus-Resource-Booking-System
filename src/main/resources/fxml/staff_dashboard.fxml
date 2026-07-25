@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    staff_dashboard.fxml – Phase 1 placeholder layout
+    Controller : com.campusbookingsystem.controller.StaffDashboardController
+    Description: Allows staff to manage resources and view pending bookings.
+                 All data bindings will be added in Phase 2.
+-->
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        xmlns="http://javafx.com/javafx/21"
+        fx:controller="com.campusbookingsystem.controller.StaffDashboardController"
+        styleClass="root-pane"
+        prefWidth="1280"
+        prefHeight="720">
+
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
+            <padding><Insets top="0" right="30" bottom="0" left="30"/></padding>
+            <Label text="🎓 IIMS UniVerse" styleClass="navbar-brand"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" text="Welcome, Staff" styleClass="navbar-user"/>
+            <Button fx:id="logoutButton" text="Logout" styleClass="btn-outline"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="24">
+            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+            <Label text="Staff Dashboard" styleClass="page-title"/>
+            <Label text="Manage campus resources and review booking requests." styleClass="page-subtitle"/>
+
+            <VBox spacing="10">
+                <Label text="Pending Booking Requests" styleClass="section-title"/>
+                <TableView fx:id="pendingBookingTable" prefHeight="240">
+                    <columns>
+                        <TableColumn fx:id="pbBookingIdCol" text="Booking ID" prefWidth="130"/>
+                        <TableColumn fx:id="pbStudentCol"   text="Student"    prefWidth="180"/>
+                        <TableColumn fx:id="pbResourceCol"  text="Resource"   prefWidth="200"/>
+                        <TableColumn fx:id="pbDateCol"      text="Date"       prefWidth="140"/>
+                        <TableColumn fx:id="pbStartCol"     text="Start Time" prefWidth="120"/>
+                        <TableColumn fx:id="pbEndCol"       text="End Time"   prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="12">
+                    <Button fx:id="approveButton" text="Approve" styleClass="btn-success"/>
+                    <Button fx:id="rejectButton"  text="Reject"  styleClass="btn-danger"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10">
+                <Label text="Resources Overview" styleClass="section-title"/>
+                <TableView fx:id="resourceOverviewTable" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="rorIdCol"     text="Resource ID" prefWidth="130"/>
+                        <TableColumn fx:id="rorNameCol"   text="Name"        prefWidth="220"/>
+                        <TableColumn fx:id="rorTypeCol"   text="Type"        prefWidth="150"/>
+                        <TableColumn fx:id="rorStatusCol" text="Status"      prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

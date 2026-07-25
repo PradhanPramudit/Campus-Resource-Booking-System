@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    student_dashboard.fxml – Phase 1 placeholder layout
+    Controller : com.campusbookingsystem.controller.StudentDashboardController
+    Description: Shows available resources and the student's booking list.
+                 All data bindings will be added in Phase 2.
+-->
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        xmlns="http://javafx.com/javafx/21"
+        fx:controller="com.campusbookingsystem.controller.StudentDashboardController"
+        styleClass="root-pane"
+        prefWidth="1280"
+        prefHeight="720">
+
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
+            <padding><Insets top="0" right="30" bottom="0" left="30"/></padding>
+            <Label text="🎓 IIMS UniVerse" styleClass="navbar-brand"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" text="Welcome, Student" styleClass="navbar-user"/>
+            <Button fx:id="logoutButton" text="Logout" styleClass="btn-outline"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="24">
+            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+            <Label text="Student Dashboard" styleClass="page-title"/>
+            <Label text="Browse available resources and manage your bookings." styleClass="page-subtitle"/>
+
+            <VBox spacing="10">
+                <Label text="Available Resources" styleClass="section-title"/>
+                <TableView fx:id="resourceTable" prefHeight="250">
+                    <columns>
+                        <TableColumn fx:id="resourceIdCol"   text="Resource ID" prefWidth="130"/>
+                        <TableColumn fx:id="resourceNameCol" text="Name"        prefWidth="220"/>
+                        <TableColumn fx:id="resourceTypeCol" text="Type"        prefWidth="150"/>
+                        <TableColumn fx:id="resourceLocCol"  text="Location"    prefWidth="180"/>
+                        <TableColumn fx:id="resourceCapCol"  text="Capacity"    prefWidth="100"/>
+                        <TableColumn fx:id="resourceStatCol" text="Status"      prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <Button fx:id="bookResourceButton" text="Book Selected Resource" styleClass="btn-primary"/>
+            </VBox>
+
+            <VBox spacing="10">
+                <Label text="My Bookings" styleClass="section-title"/>
+                <TableView fx:id="bookingTable" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="bookingIdCol"     text="Booking ID" prefWidth="130"/>
+                        <TableColumn fx:id="bookingResCol"    text="Resource"   prefWidth="200"/>
+                        <TableColumn fx:id="bookingDateCol"   text="Date"       prefWidth="140"/>
+                        <TableColumn fx:id="bookingStartCol"  text="Start Time" prefWidth="120"/>
+                        <TableColumn fx:id="bookingEndCol"    text="End Time"   prefWidth="120"/>
+                        <TableColumn fx:id="bookingStatusCol" text="Status"     prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <Button fx:id="cancelBookingButton" text="Cancel Selected Booking" styleClass="btn-danger"/>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>
