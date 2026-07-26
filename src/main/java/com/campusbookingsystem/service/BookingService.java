@@ -38,11 +38,13 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final ResourceRepository resourceRepository;
     private final ActivityLogRepository activityLogRepository;
+    private final com.campusbookingsystem.repository.UserRepository userRepository;
 
     public BookingService() {
         this.bookingRepository = new BookingRepository();
         this.resourceRepository = new ResourceRepository();
         this.activityLogRepository = new ActivityLogRepository();
+        this.userRepository = new com.campusbookingsystem.repository.UserRepository();
     }
 
     /**
@@ -137,7 +139,103 @@ public class BookingService {
      * @throws FileStorageException if the data file cannot be read
      */
     public List<Booking> getBookingHistory() throws FileStorageException {
-        return bookingRepository.findAll();
+        List<Booking> allBookings = bookingRepository.findAll();
+        List<CampusResource> allResources = resourceRepository.findAll();
+        List<User> allUsers = userRepository.findAll();
+
+        return allBookings.stream()
+                .map(b -> reconnectResource(b, allResources))
+                .map(b -> reconnectUser(b, allUsers))
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Approves a pending booking.
+     *
+     * @param bookingId the ID of the booking to approve
+     * @param staffUser the staff/admin user approving it
+     * @throws FileStorageException if the data files cannot be read/written
+     * @throws IllegalArgumentException if the booking cannot be approved
+     */
+    public void approveBooking(String bookingId, User staffUser) throws FileStorageException {
+        if (staffUser == null) {
+            throw new IllegalArgumentException("Staff user must be logged in.");
+        }
+        
+        List<Booking> allBookings = bookingRepository.findAll();
+        Booking target = null;
+        for (Booking b : allBookings) {
+            if (b.getBookingId().equals(bookingId)) {
+                target = b;
+                break;
+            }
+        }
+        
+        if (target == null) {
+            throw new IllegalArgumentException("Booking not found.");
+        }
+        
+        if (target.getStatus() != BookingStatus.PENDING) {
+            throw new IllegalArgumentException("Only PENDING bookings can be approved.");
+        }
+        
+        target.setStatus(BookingStatus.APPROVED);
+        bookingRepository.saveAll(allBookings);
+        
+        // Update resource status to BOOKED
+        updateResourceStatus(target.getResource().getResourceId(), ResourceStatus.BOOKED);
+        
+        logActivity(staffUser, "Approved booking " + bookingId);
+    }
+
+    /**
+     * Rejects a pending booking.
+     *
+     * @param bookingId the ID of the booking to reject
+     * @param staffUser the staff/admin user rejecting it
+     * @throws FileStorageException if the data files cannot be read/written
+     * @throws IllegalArgumentException if the booking cannot be rejected
+     */
+    public void rejectBooking(String bookingId, User staffUser) throws FileStorageException {
+        if (staffUser == null) {
+            throw new IllegalArgumentException("Staff user must be logged in.");
+        }
+        
+        List<Booking> allBookings = bookingRepository.findAll();
+        Booking target = null;
+        for (Booking b : allBookings) {
+            if (b.getBookingId().equals(bookingId)) {
+                target = b;
+                break;
+            }
+        }
+        
+        if (target == null) {
+            throw new IllegalArgumentException("Booking not found.");
+        }
+        
+        if (target.getStatus() != BookingStatus.PENDING) {
+            throw new IllegalArgumentException("Only PENDING bookings can be rejected.");
+        }
+        
+        target.setStatus(BookingStatus.REJECTED);
+        bookingRepository.saveAll(allBookings);
+        
+        // Update resource status to AVAILABLE
+        updateResourceStatus(target.getResource().getResourceId(), ResourceStatus.AVAILABLE);
+        
+        logActivity(staffUser, "Rejected booking " + bookingId);
+    }
+
+    private void updateResourceStatus(String resourceId, ResourceStatus newStatus) throws FileStorageException {
+        List<CampusResource> allResources = resourceRepository.findAll();
+        for (CampusResource resource : allResources) {
+            if (resource.getResourceId().equals(resourceId)) {
+                resource.setStatus(newStatus);
+                break;
+            }
+        }
+        resourceRepository.saveAll(allResources);
     }
 
     /**
@@ -218,6 +316,19 @@ public class BookingService {
             if (cr.getResourceId().equals(resId)) {
                 booking.setResource(cr);
                 break;
+            }
+        }
+        return booking;
+    }
+
+    private Booking reconnectUser(Booking booking, List<User> allUsers) {
+        if (booking.getUser() != null) {
+            String userId = booking.getUser().getUserId();
+            for (User u : allUsers) {
+                if (u.getUserId().equals(userId)) {
+                    booking.setUser(u);
+                    break;
+                }
             }
         }
         return booking;

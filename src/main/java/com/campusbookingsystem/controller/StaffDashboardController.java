@@ -1,23 +1,38 @@
 package com.campusbookingsystem.controller;
 
+import com.campusbookingsystem.model.booking.Booking;
+import com.campusbookingsystem.model.enums.BookingStatus;
+import com.campusbookingsystem.model.resource.CampusResource;
 import com.campusbookingsystem.model.user.User;
 import com.campusbookingsystem.service.AuthenticationService;
+import com.campusbookingsystem.service.BookingService;
 import com.campusbookingsystem.util.AlertUtil;
 import com.campusbookingsystem.util.Constants;
 import com.campusbookingsystem.util.SceneManager;
 import com.campusbookingsystem.util.SessionManager;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Controller for {@code staff_dashboard.fxml}.
  *
- * <p>Displays the logged-in staff member's name and role, and handles logout.</p>
+ * <p>Displays the logged-in staff member's name and role, and handles logout.
+ * Also manages the approval, rejection and viewing of bookings.</p>
  *
  * @author  IIMS Development Team
- * @version 5.0-SNAPSHOT (Phase 5)
+ * @version 6.0-SNAPSHOT (Phase 6)
  */
 public class StaffDashboardController {
 
@@ -29,11 +44,26 @@ public class StaffDashboardController {
     @FXML private Label roleLabel;
     @FXML private Label userEmailLabel;
 
+    @FXML private TextField searchField;
+    @FXML private ComboBox<BookingStatus> statusFilterComboBox;
+    @FXML private TableView<Booking> bookingsTable;
+    @FXML private TableColumn<Booking, String> colBookingId;
+    @FXML private TableColumn<Booking, String> colUser;
+    @FXML private TableColumn<Booking, String> colResource;
+    @FXML private TableColumn<Booking, java.time.LocalDate> colDate;
+    @FXML private TableColumn<Booking, java.time.LocalTime> colStart;
+    @FXML private TableColumn<Booking, java.time.LocalTime> colEnd;
+    @FXML private TableColumn<Booking, BookingStatus> colStatus;
+    @FXML private TableColumn<Booking, String> colNotes;
+
     // -------------------------------------------------------------------------
     // Dependencies
     // -------------------------------------------------------------------------
 
     private final AuthenticationService authService = new AuthenticationService();
+    private final BookingService bookingService = new BookingService();
+    
+    private ObservableList<Booking> allBookings = FXCollections.observableArrayList();
 
     // -------------------------------------------------------------------------
     // Lifecycle
@@ -54,11 +84,105 @@ public class StaffDashboardController {
             roleLabel.setText("Role: STAFF");
             userEmailLabel.setText("");
         }
+
+        // Initialize table columns
+        colBookingId.setCellValueFactory(new PropertyValueFactory<>("bookingId"));
+        colUser.setCellValueFactory(cellData -> {
+            User u = cellData.getValue().getUser();
+            return new SimpleStringProperty(u != null ? u.getFullName() : "");
+        });
+        colResource.setCellValueFactory(cellData -> {
+            CampusResource r = cellData.getValue().getResource();
+            return new SimpleStringProperty(r != null ? r.getResourceName() : "");
+        });
+        colDate.setCellValueFactory(new PropertyValueFactory<>("bookingDate"));
+        colStart.setCellValueFactory(new PropertyValueFactory<>("startTime"));
+        colEnd.setCellValueFactory(new PropertyValueFactory<>("endTime"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        colNotes.setCellValueFactory(new PropertyValueFactory<>("notes"));
+
+        statusFilterComboBox.getItems().setAll(BookingStatus.values());
+        
+        statusFilterComboBox.valueProperty().addListener((obs, oldVal, newVal) -> filterBookings());
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> filterBookings());
+
+        loadBookings();
     }
 
     // -------------------------------------------------------------------------
     // Event handlers
     // -------------------------------------------------------------------------
+
+    private void loadBookings() {
+        try {
+            allBookings.setAll(bookingService.getBookingHistory());
+            filterBookings();
+        } catch (Exception e) {
+            AlertUtil.showError("Error", "Failed to load bookings: " + e.getMessage());
+        }
+    }
+
+    private void filterBookings() {
+        String searchText = searchField.getText() == null ? "" : searchField.getText().toLowerCase();
+        BookingStatus status = statusFilterComboBox.getValue();
+
+        List<Booking> filtered = allBookings.stream().filter(b -> {
+            boolean matchesStatus = (status == null || b.getStatus() == status);
+            boolean matchesSearch = true;
+            if (!searchText.isEmpty()) {
+                String id = b.getBookingId() != null ? b.getBookingId().toLowerCase() : "";
+                String userName = b.getUser() != null && b.getUser().getFullName() != null ? b.getUser().getFullName().toLowerCase() : "";
+                String resName = b.getResource() != null && b.getResource().getResourceName() != null ? b.getResource().getResourceName().toLowerCase() : "";
+                matchesSearch = id.contains(searchText) || userName.contains(searchText) || resName.contains(searchText);
+            }
+            return matchesStatus && matchesSearch;
+        }).collect(Collectors.toList());
+
+        bookingsTable.setItems(FXCollections.observableArrayList(filtered));
+    }
+
+    @FXML
+    private void handleShowPending() {
+        statusFilterComboBox.setValue(BookingStatus.PENDING);
+    }
+
+    @FXML
+    private void handleShowAll() {
+        statusFilterComboBox.setValue(null);
+        searchField.clear();
+    }
+
+    @FXML
+    private void handleApprove() {
+        Booking selected = bookingsTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            AlertUtil.showWarning("Selection Error", "Please select a booking to approve.");
+            return;
+        }
+        try {
+            bookingService.approveBooking(selected.getBookingId(), SessionManager.getCurrentUser());
+            AlertUtil.showInformation("Success", "Booking approved.");
+            loadBookings();
+        } catch (Exception e) {
+            AlertUtil.showError("Error", "Could not approve booking: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleReject() {
+        Booking selected = bookingsTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            AlertUtil.showWarning("Selection Error", "Please select a booking to reject.");
+            return;
+        }
+        try {
+            bookingService.rejectBooking(selected.getBookingId(), SessionManager.getCurrentUser());
+            AlertUtil.showInformation("Success", "Booking rejected.");
+            loadBookings();
+        } catch (Exception e) {
+            AlertUtil.showError("Error", "Could not reject booking: " + e.getMessage());
+        }
+    }
 
     /**
      * Logs the current user out and returns to the Login screen.
