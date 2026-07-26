@@ -159,6 +159,13 @@ public class StaffDashboardController {
             AlertUtil.showWarning("Selection Error", "Please select a booking to approve.");
             return;
         }
+        
+        boolean confirmed = AlertUtil.showConfirmation("Confirm Approval",
+                "Are you sure you want to approve booking " + selected.getBookingId() + "?");
+        if (!confirmed) {
+            return;
+        }
+        
         try {
             bookingService.approveBooking(selected.getBookingId(), SessionManager.getCurrentUser());
             AlertUtil.showInformation("Success", "Booking approved.");
@@ -175,6 +182,13 @@ public class StaffDashboardController {
             AlertUtil.showWarning("Selection Error", "Please select a booking to reject.");
             return;
         }
+        
+        boolean confirmed = AlertUtil.showConfirmation("Confirm Rejection",
+                "Are you sure you want to reject booking " + selected.getBookingId() + "?");
+        if (!confirmed) {
+            return;
+        }
+        
         try {
             bookingService.rejectBooking(selected.getBookingId(), SessionManager.getCurrentUser());
             AlertUtil.showInformation("Success", "Booking rejected.");
