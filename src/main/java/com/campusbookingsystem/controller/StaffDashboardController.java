@@ -201,24 +201,20 @@ public class StaffDashboardController {
             AlertUtil.showWarning("Selection Error", "Please select a booking to approve.");
             return;
         }
-<<<<<<< HEAD
-        
-        boolean confirmed = AlertUtil.showConfirmation("Confirm Approval",
-                "Are you sure you want to approve booking " + selected.getBookingId() + "?");
+
+        boolean confirmed = AlertUtil.showConfirmation(
+                "Confirm Approval",
+                "Are you sure you want to APPROVE booking " + selected.getBookingId() + "?"
+        );
+
         if (!confirmed) {
             return;
         }
-        
-=======
 
-        boolean confirmed = AlertUtil.showConfirmation("Confirm Approval", 
-                "Are you sure you want to APPROVE booking " + selected.getBookingId() + "?");
-        if (!confirmed) return;
-
->>>>>>> fd1f779 ( Student Module Completed !)
         try {
             bookingService.approveBooking(selected.getBookingId(), SessionManager.getCurrentUser());
-            AlertUtil.showInformation("Success", "Booking " + selected.getBookingId() + " has been APPROVED.");
+            AlertUtil.showInformation("Success",
+                    "Booking " + selected.getBookingId() + " has been APPROVED.");
             loadBookings();
         } catch (Exception e) {
             AlertUtil.showError("Approval Failed", e.getMessage());
@@ -232,21 +228,11 @@ public class StaffDashboardController {
             AlertUtil.showWarning("Selection Error", "Please select a booking to reject.");
             return;
         }
-<<<<<<< HEAD
-        
-        boolean confirmed = AlertUtil.showConfirmation("Confirm Rejection",
-                "Are you sure you want to reject booking " + selected.getBookingId() + "?");
+        boolean confirmed = AlertUtil.showConfirmation("Confirm Rejection", 
+                "Are you sure you want to REJECT booking " + selected.getBookingId() + "?");
         if (!confirmed) {
             return;
         }
-        
-=======
-
-        boolean confirmed = AlertUtil.showConfirmation("Confirm Rejection", 
-                "Are you sure you want to REJECT booking " + selected.getBookingId() + "?");
-        if (!confirmed) return;
-
->>>>>>> fd1f779 ( Student Module Completed !)
         try {
             bookingService.rejectBooking(selected.getBookingId(), SessionManager.getCurrentUser());
             AlertUtil.showInformation("Success", "Booking " + selected.getBookingId() + " has been REJECTED.");
