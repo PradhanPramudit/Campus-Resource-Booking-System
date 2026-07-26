@@ -12,9 +12,20 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.GridPane?>
+
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
 
 <!--
+<<<<<<< HEAD
     staff_dashboard.fxml – Phase 6
+=======
+    staff_dashboard.fxml – Phase 7
+>>>>>>> fd1f779 ( Student Module Completed !)
     Controller : com.campusbookingsystem.controller.StaffDashboardController
 -->
 <BorderPane
@@ -47,19 +58,29 @@
             </padding>
 
             <Label text="NAVIGATION" styleClass="sidebar-heading"/>
+<<<<<<< HEAD
             <Button text="📋  Booking Requests" styleClass="sidebar-btn" maxWidth="Infinity"/>
+=======
+            <Button text="✅  Manage Bookings" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showBookingsView"/>
+>>>>>>> fd1f779 ( Student Module Completed !)
 
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
 
             <Label text="ACCOUNT" styleClass="sidebar-heading"/>
+<<<<<<< HEAD
             <Button text="👤  My Profile" styleClass="sidebar-btn" maxWidth="Infinity"/>
             <Button text="🚪  Logout" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#handleLogout"/>
+=======
+            <Button text="👤  My Profile" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showProfileView"/>
+            <Button text="🚪  Logout"     styleClass="sidebar-btn" maxWidth="Infinity" onAction="#handleLogout"/>
+>>>>>>> fd1f779 ( Student Module Completed !)
         </VBox>
     </left>
 
-    <!-- CENTER – Content -->
+    <!-- CENTER – Content (StackPane) -->
     <center>
+<<<<<<< HEAD
         <VBox styleClass="dashboard-content" spacing="20">
             <padding>
                 <Insets top="32" right="32" bottom="32" left="32"/>
@@ -69,10 +90,63 @@
                 <Label text="Manage Booking Requests" styleClass="page-title"/>
                 <Label fx:id="roleLabel" text="Role: STAFF" styleClass="page-subtitle"/>
                 <Label fx:id="userEmailLabel" text="" styleClass="text-muted"/>
+=======
+        <StackPane>
+            <!-- ======================================================= -->
+            <!-- 1) Bookings View                                       -->
+            <!-- ======================================================= -->
+            <VBox fx:id="bookingsView" styleClass="dashboard-content" spacing="16">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
+
+                <VBox spacing="6">
+                    <Label text="Staff Dashboard - Manage Bookings" styleClass="page-title"/>
+                    <Label fx:id="roleLabel" text="Role: STAFF" styleClass="page-subtitle"/>
+                    <Label fx:id="userEmailLabel" text="" styleClass="text-muted"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Controls (Search & Filter) -->
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Search bookings (ID, User, Resource)..." prefWidth="300"/>
+                    <ComboBox fx:id="statusFilterComboBox" promptText="Filter by Status" prefWidth="150"/>
+                    <Button text="Show Pending Only" onAction="#handleShowPending" styleClass="btn-outline"/>
+                    <Button text="Show All History" onAction="#handleShowAll" styleClass="btn-outline"/>
+                </HBox>
+
+                <!-- Bookings Table -->
+                <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colBookingId" text="ID" prefWidth="100"/>
+                        <TableColumn fx:id="colUser" text="Student Name" prefWidth="150"/>
+                        <TableColumn fx:id="colResource" text="Resource Name" prefWidth="150"/>
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="colStart" text="Start Time" prefWidth="100"/>
+                        <TableColumn fx:id="colEnd" text="End Time" prefWidth="100"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                        <TableColumn fx:id="colNotes" text="Notes" prefWidth="200"/>
+                    </columns>
+                </TableView>
+
+                <!-- Action Buttons -->
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <Button text="Approve Selected" onAction="#handleApprove" styleClass="btn-primary"/>
+                    <Button text="Reject Selected" onAction="#handleReject" styleClass="btn-danger"/>
+                </HBox>
+>>>>>>> fd1f779 ( Student Module Completed !)
             </VBox>
 
-            <Separator/>
+            <!-- ======================================================= -->
+            <!-- 2) Profile View                                        -->
+            <!-- ======================================================= -->
+            <VBox fx:id="profileView" styleClass="dashboard-content" spacing="16" visible="false">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
 
+<<<<<<< HEAD
             <!-- Controls (Search & Filter) -->
             <HBox spacing="16" alignment="CENTER_LEFT">
                 <TextField fx:id="searchField" promptText="Search bookings (ID, User, Resource)..." prefWidth="350"/>
@@ -104,6 +178,26 @@
                 <Button text="Reject Selected" onAction="#handleReject" styleClass="btn-danger" prefWidth="160"/>
             </HBox>
         </VBox>
+=======
+                <Label text="My Profile" styleClass="page-title"/>
+                <Separator/>
+
+                <GridPane hgap="20" vgap="15">
+                    <Label text="Staff Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+                    <Label fx:id="profileNameLabel" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-value"/>
+
+                    <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+                    <Label fx:id="profileUsernameLabel" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-value"/>
+
+                    <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+                    <Label fx:id="profileEmailLabel" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-value"/>
+
+                    <Label text="Role:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+                    <Label fx:id="profileRoleLabel" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-value"/>
+                </GridPane>
+            </VBox>
+        </StackPane>
+>>>>>>> fd1f779 ( Student Module Completed !)
     </center>
 
 </BorderPane>
