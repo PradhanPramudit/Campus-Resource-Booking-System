@@ -3,17 +3,16 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!--
-    student_dashboard.fxml – Phase 1 placeholder layout
+    student_dashboard.fxml – Phase 5
     Controller : com.campusbookingsystem.controller.StudentDashboardController
-    Description: Shows available resources and the student's booking list.
-                 All data bindings will be added in Phase 2.
 -->
 <BorderPane
         xmlns:fx="http://javafx.com/fxml/1"
@@ -23,52 +22,86 @@
         prefWidth="1280"
         prefHeight="720">
 
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TOP – Navigation bar                                                -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
     <top>
-        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
-            <padding><Insets top="0" right="30" bottom="0" left="30"/></padding>
-            <Label text="🎓 IIMS UniVerse" styleClass="navbar-brand"/>
-            <HBox HBox.hgrow="ALWAYS"/>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="0">
+            <Label text="🎓  IIMS UniVerse" styleClass="navbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="welcomeLabel" text="Welcome, Student" styleClass="navbar-user"/>
-            <Button fx:id="logoutButton" text="Logout" styleClass="btn-outline"/>
+            <Region prefWidth="20"/>
+            <Button text="Logout" styleClass="btn-logout-nav" onAction="#handleLogout"/>
+            <padding>
+                <Insets top="0" right="24" bottom="0" left="24"/>
+            </padding>
         </HBox>
     </top>
 
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- LEFT – Sidebar navigation                                           -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
+            <padding>
+                <Insets top="24" right="12" bottom="24" left="12"/>
+            </padding>
+
+            <Label text="NAVIGATION" styleClass="sidebar-heading"/>
+
+            <Button text="📋  My Bookings"          styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="🔍  Browse Resources"     styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="📚  Study Rooms"          styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="💻  Laboratories"         styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="🎥  Equipment"            styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="🎪  Event Spaces"         styleClass="sidebar-btn" maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+
+            <Label text="ACCOUNT" styleClass="sidebar-heading"/>
+            <Button text="👤  My Profile"           styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="🚪  Logout"               styleClass="sidebar-btn" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- CENTER – Main content                                               -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
     <center>
-        <VBox spacing="24">
-            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+        <VBox styleClass="dashboard-content" spacing="24">
+            <padding>
+                <Insets top="40" right="48" bottom="40" left="48"/>
+            </padding>
 
-            <Label text="Student Dashboard" styleClass="page-title"/>
-            <Label text="Browse available resources and manage your bookings." styleClass="page-subtitle"/>
-
-            <VBox spacing="10">
-                <Label text="Available Resources" styleClass="section-title"/>
-                <TableView fx:id="resourceTable" prefHeight="250">
-                    <columns>
-                        <TableColumn fx:id="resourceIdCol"   text="Resource ID" prefWidth="130"/>
-                        <TableColumn fx:id="resourceNameCol" text="Name"        prefWidth="220"/>
-                        <TableColumn fx:id="resourceTypeCol" text="Type"        prefWidth="150"/>
-                        <TableColumn fx:id="resourceLocCol"  text="Location"    prefWidth="180"/>
-                        <TableColumn fx:id="resourceCapCol"  text="Capacity"    prefWidth="100"/>
-                        <TableColumn fx:id="resourceStatCol" text="Status"      prefWidth="120"/>
-                    </columns>
-                </TableView>
-                <Button fx:id="bookResourceButton" text="Book Selected Resource" styleClass="btn-primary"/>
+            <!-- Page heading -->
+            <VBox spacing="6">
+                <Label text="Student Dashboard" styleClass="page-title"/>
+                <Label fx:id="roleLabel"      text="Role: STUDENT"  styleClass="page-subtitle"/>
+                <Label fx:id="userEmailLabel" text=""               styleClass="text-muted"/>
             </VBox>
 
-            <VBox spacing="10">
-                <Label text="My Bookings" styleClass="section-title"/>
-                <TableView fx:id="bookingTable" prefHeight="200">
-                    <columns>
-                        <TableColumn fx:id="bookingIdCol"     text="Booking ID" prefWidth="130"/>
-                        <TableColumn fx:id="bookingResCol"    text="Resource"   prefWidth="200"/>
-                        <TableColumn fx:id="bookingDateCol"   text="Date"       prefWidth="140"/>
-                        <TableColumn fx:id="bookingStartCol"  text="Start Time" prefWidth="120"/>
-                        <TableColumn fx:id="bookingEndCol"    text="End Time"   prefWidth="120"/>
-                        <TableColumn fx:id="bookingStatusCol" text="Status"     prefWidth="120"/>
-                    </columns>
-                </TableView>
-                <Button fx:id="cancelBookingButton" text="Cancel Selected Booking" styleClass="btn-danger"/>
+            <Separator/>
+
+            <!-- Welcome card -->
+            <VBox styleClass="welcome-card" spacing="12">
+                <padding>
+                    <Insets top="32" right="32" bottom="32" left="32"/>
+                </padding>
+                <Label text="🎓" styleClass="welcome-icon"/>
+                <Label text="Welcome to IIMS UniVerse!" styleClass="section-title"/>
+                <Label
+                        text="You are logged in as a Student. Use the navigation panel to browse available campus resources and manage your bookings."
+                        styleClass="page-subtitle"
+                        wrapText="true"/>
             </VBox>
+
+            <!-- Quick-action row -->
+            <HBox spacing="16">
+                <Button text="📋  View My Bookings"    styleClass="btn-primary"  prefWidth="200"/>
+                <Button text="🔍  Browse Resources"    styleClass="btn-outline"  prefWidth="200"/>
+                <Button text="📅  Make a Booking"      styleClass="btn-outline"  prefWidth="200"/>
+            </HBox>
         </VBox>
     </center>
 

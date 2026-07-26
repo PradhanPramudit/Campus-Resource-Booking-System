@@ -1,5 +1,6 @@
 package com.campusbookingsystem.model.resource;
 
+import com.campusbookingsystem.model.Identifiable;
 import com.campusbookingsystem.model.enums.ResourceStatus;
 import com.campusbookingsystem.model.enums.ResourceType;
 
@@ -17,7 +18,7 @@ import com.campusbookingsystem.model.enums.ResourceType;
  * @author  IIMS Development Team
  * @version 2.0-SNAPSHOT (Phase 2)
  */
-public abstract class CampusResource {
+public abstract class CampusResource implements Identifiable {
 
     // -------------------------------------------------------------------------
     // Fields
@@ -56,6 +57,20 @@ public abstract class CampusResource {
      * JavaFX property-binding frameworks.
      */
     public CampusResource() {
+    }
+
+    // -------------------------------------------------------------------------
+    // Identifiable
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns this resource's unique ID (delegates to {@link #getResourceId()}).
+     *
+     * @return the resource ID string, e.g. {@code "RES001"}
+     */
+    @Override
+    public String getId() {
+        return resourceId;
     }
 
     /**

@@ -7,14 +7,14 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!--
-    Login.fxml – Phase 1 placeholder layout
+    Login.fxml – Phase 5
     Controller : com.campusbookingsystem.controller.LoginController
-    Description: Provides username / password fields and a login button.
-                 All form event handlers will be wired in Phase 2.
+    Layout     : Split-panel (red brand panel left + white form right)
 -->
 <BorderPane
         xmlns:fx="http://javafx.com/fxml/1"
@@ -24,35 +24,68 @@
         prefWidth="1280"
         prefHeight="720">
 
-    <!-- Left panel – branding area -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- LEFT  – Brand / identity panel                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
     <left>
-        <StackPane styleClass="login-left-panel" prefWidth="560">
-            <VBox alignment="CENTER" spacing="16">
+        <StackPane styleClass="login-left-panel" prefWidth="520">
+            <VBox alignment="CENTER" spacing="20">
                 <padding>
-                    <Insets top="60" right="60" bottom="60" left="60"/>
+                    <Insets top="80" right="64" bottom="80" left="64"/>
                 </padding>
+
+                <!-- Logo / icon -->
                 <Label text="🎓" styleClass="brand-icon"/>
+
+                <!-- App name -->
                 <Label text="IIMS UniVerse" styleClass="brand-title"/>
+
+                <!-- Tagline -->
                 <Label
                         text="Campus Resource &amp; Study Space Booking System"
                         styleClass="brand-subtitle"
                         wrapText="true"
                         textAlignment="CENTER"/>
+
+                <!-- Spacer -->
+                <Region prefHeight="40"/>
+
+                <!-- Feature bullets -->
+                <VBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="✓  Book study rooms and labs"         styleClass="brand-feature"/>
+                    <Label text="✓  Reserve campus equipment"          styleClass="brand-feature"/>
+                    <Label text="✓  Manage event spaces"               styleClass="brand-feature"/>
+                    <Label text="✓  Track your bookings in real-time"  styleClass="brand-feature"/>
+                </VBox>
             </VBox>
         </StackPane>
     </left>
 
-    <!-- Centre panel – login form -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- RIGHT – Login form                                                   -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
     <center>
         <StackPane styleClass="login-right-panel">
-            <VBox alignment="CENTER" spacing="20" maxWidth="380">
+            <VBox alignment="CENTER" spacing="18" maxWidth="400">
                 <padding>
-                    <Insets top="80" right="60" bottom="80" left="60"/>
+                    <Insets top="80" right="64" bottom="80" left="64"/>
                 </padding>
 
+                <!-- Heading -->
                 <Label text="Welcome Back" styleClass="form-heading"/>
                 <Label text="Sign in to your account to continue" styleClass="form-subheading"/>
 
+                <!-- Status / error message -->
+                <Label
+                        fx:id="statusLabel"
+                        text=""
+                        styleClass="status-label-error"
+                        wrapText="true"
+                        maxWidth="380"
+                        visible="false"
+                        managed="true"/>
+
+                <!-- Username -->
                 <VBox spacing="6">
                     <Label text="Username" styleClass="field-label"/>
                     <TextField
@@ -61,6 +94,7 @@
                             styleClass="text-field"/>
                 </VBox>
 
+                <!-- Password -->
                 <VBox spacing="6">
                     <Label text="Password" styleClass="field-label"/>
                     <PasswordField
@@ -69,15 +103,18 @@
                             styleClass="text-field"/>
                 </VBox>
 
+                <!-- Login button -->
                 <Button
                         fx:id="loginButton"
                         text="Sign In"
                         styleClass="btn-primary"
                         maxWidth="Infinity"
-                        defaultButton="true"/>
+                        defaultButton="true"
+                        onAction="#handleLogin"/>
 
+                <!-- Help text -->
                 <Label
-                        text="Phase 1 – No authentication active"
+                        text="Default accounts: admin / student / staff"
                         styleClass="footer-note"/>
             </VBox>
         </StackPane>

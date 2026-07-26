@@ -17,7 +17,7 @@ module com.campusbookingsystem {
     opens com.campusbookingsystem.model.booking  to javafx.fxml;
     opens com.campusbookingsystem.model.log      to javafx.fxml;
 
-    // Existing exports
+// Existing exports
     exports com.campusbookingsystem.main;
     exports com.campusbookingsystem.controller;
     exports com.campusbookingsystem.service;
@@ -25,9 +25,8 @@ module com.campusbookingsystem {
     exports com.campusbookingsystem.model;
     exports com.campusbookingsystem.exception;
     exports com.campusbookingsystem.util;
-    exports com.campusbookingsystem.view;
 
-    // Phase 2 – model sub-package exports
+// Phase 2 – model sub-package exports
     exports com.campusbookingsystem.model.enums;
     exports com.campusbookingsystem.model.user;
     exports com.campusbookingsystem.model.resource;

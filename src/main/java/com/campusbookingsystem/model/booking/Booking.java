@@ -1,5 +1,6 @@
 package com.campusbookingsystem.model.booking;
 
+import com.campusbookingsystem.model.Identifiable;
 import com.campusbookingsystem.model.enums.BookingStatus;
 import com.campusbookingsystem.model.resource.CampusResource;
 import com.campusbookingsystem.model.user.User;
@@ -18,7 +19,7 @@ import java.time.LocalTime;
  * @author  IIMS Development Team
  * @version 2.0-SNAPSHOT (Phase 2)
  */
-public class Booking {
+public class Booking implements Identifiable {
 
     // -------------------------------------------------------------------------
     // Fields
@@ -57,6 +58,20 @@ public class Booking {
      * property-binding frameworks.
      */
     public Booking() {
+    }
+
+    // -------------------------------------------------------------------------
+    // Identifiable
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns this booking's unique ID (delegates to {@link #getBookingId()}).
+     *
+     * @return the booking ID string, e.g. {@code "BK001"}
+     */
+    @Override
+    public String getId() {
+        return bookingId;
     }
 
     /**

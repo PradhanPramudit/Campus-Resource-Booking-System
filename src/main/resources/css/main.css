@@ -377,3 +377,73 @@
     -fx-text-fill: -uni-gray-400;
     -fx-font-size: 12px;
 }
+
+/* --------------------------------------------------------------------------
+   15. Phase 5 – Login status label
+   -------------------------------------------------------------------------- */
+.status-label-error {
+    -fx-text-fill:         #B91C1C;
+    -fx-font-size:         13px;
+    -fx-font-weight:       500;
+    -fx-background-color:  #FEF2F2;
+    -fx-background-radius: -uni-radius-md;
+    -fx-border-color:      #FECACA;
+    -fx-border-radius:     -uni-radius-md;
+    -fx-border-width:      1px;
+    -fx-padding:           10px 14px;
+    -fx-wrap-text:         true;
+}
+
+/* --------------------------------------------------------------------------
+   16. Phase 5 – Navbar logout button (ghost style)
+   -------------------------------------------------------------------------- */
+.btn-logout-nav {
+    -fx-background-color:  rgba(255, 255, 255, 0.15);
+    -fx-text-fill:         -uni-white;
+    -fx-font-weight:       600;
+    -fx-font-size:         13px;
+    -fx-padding:           7px 18px;
+    -fx-background-radius: -uni-radius-md;
+    -fx-border-color:      rgba(255, 255, 255, 0.40);
+    -fx-border-radius:     -uni-radius-md;
+    -fx-border-width:      1px;
+    -fx-cursor:            hand;
+}
+
+.btn-logout-nav:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-border-color:     rgba(255, 255, 255, 0.70);
+}
+
+/* --------------------------------------------------------------------------
+   17. Phase 5 – Dashboard main content area
+   -------------------------------------------------------------------------- */
+.dashboard-content {
+    -fx-background-color: -uni-off-white;
+}
+
+/* --------------------------------------------------------------------------
+   18. Phase 5 – Welcome card
+   -------------------------------------------------------------------------- */
+.welcome-card {
+    -fx-background-color:  -uni-white;
+    -fx-background-radius: -uni-radius-lg;
+    -fx-border-color:      -uni-gray-200;
+    -fx-border-width:      1px;
+    -fx-border-radius:     -uni-radius-lg;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 2);
+}
+
+.welcome-icon {
+    -fx-font-size: 48px;
+}
+
+/* --------------------------------------------------------------------------
+   19. Phase 5 – Brand feature bullets (login left panel)
+   -------------------------------------------------------------------------- */
+.brand-feature {
+    -fx-font-size:   14px;
+    -fx-text-fill:   rgba(255, 255, 255, 0.85);
+    -fx-font-weight: 400;
+}
+

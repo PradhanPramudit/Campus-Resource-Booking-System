@@ -1,5 +1,6 @@
 package com.campusbookingsystem.model.user;
 
+import com.campusbookingsystem.model.Identifiable;
 import com.campusbookingsystem.model.enums.Role;
 
 /**
@@ -15,7 +16,7 @@ import com.campusbookingsystem.model.enums.Role;
  * @author  IIMS Development Team
  * @version 2.0-SNAPSHOT (Phase 2)
  */
-public abstract class User {
+public abstract class User implements Identifiable {
 
     // -------------------------------------------------------------------------
     // Fields
@@ -48,6 +49,20 @@ public abstract class User {
      * property-binding frameworks.
      */
     public User() {
+    }
+
+    // -------------------------------------------------------------------------
+    // Identifiable
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns this user's unique ID (delegates to {@link #getUserId()}).
+     *
+     * @return the user ID string, e.g. {@code "USR001"}
+     */
+    @Override
+    public String getId() {
+        return userId;
     }
 
     /**

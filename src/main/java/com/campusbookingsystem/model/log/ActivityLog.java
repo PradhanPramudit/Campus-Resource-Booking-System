@@ -1,5 +1,6 @@
 package com.campusbookingsystem.model.log;
 
+import com.campusbookingsystem.model.Identifiable;
 import java.time.LocalDateTime;
 
 /**
@@ -13,7 +14,7 @@ import java.time.LocalDateTime;
  * @author  IIMS Development Team
  * @version 2.0-SNAPSHOT (Phase 2)
  */
-public class ActivityLog {
+public class ActivityLog implements Identifiable {
 
     // -------------------------------------------------------------------------
     // Fields
@@ -43,6 +44,20 @@ public class ActivityLog {
      * property-binding frameworks.
      */
     public ActivityLog() {
+    }
+
+    // -------------------------------------------------------------------------
+    // Identifiable
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns this log entry's unique ID (delegates to {@link #getLogId()}).
+     *
+     * @return the log ID string, e.g. {@code "LOG001"}
+     */
+    @Override
+    public String getId() {
+        return logId;
     }
 
     /**
