@@ -1,0 +1,15 @@
+resourceId,resourceName,resourceType,location,capacity,status,bookingRules,extraField
+RES001,Library Study Room A,STUDY_ROOM,Main Library 2nd Floor,4,AVAILABLE,No food or drink,true
+RES002,Library Study Room B,STUDY_ROOM,Main Library 2nd Floor,6,AVAILABLE,No food or drink,true
+RES003,Quiet Zone Room 1,STUDY_ROOM,Student Union,2,AVAILABLE,Absolute silence required,false
+RES004,Group Collab Room,STUDY_ROOM,Engineering Building,8,AVAILABLE,Bookings max 2 hours,true
+RES005,Computer Lab 1,LABORATORY,IT Building Floor 1,30,AVAILABLE,No food, save work to network drive,30
+RES006,Networking Lab,LABORATORY,IT Building Floor 2,20,MAINTENANCE,Authorized personnel only,20
+RES007,Physics Lab,LABORATORY,Science Block,25,AVAILABLE,Safety goggles required,0
+RES008,Projector #1,EQUIPMENT,AV Room,1,AVAILABLE,Return by 5 PM,Projector
+RES009,Projector #2,EQUIPMENT,AV Room,1,AVAILABLE,Return by 5 PM,Projector
+RES010,DSLR Camera,EQUIPMENT,Media Center,1,AVAILABLE,Lens cap must be on when returning,Camera
+RES011,Tripod,EQUIPMENT,Media Center,1,AVAILABLE,Fold completely,Camera Accessory
+RES012,Wireless Microphone Kit,EQUIPMENT,AV Room,1,MAINTENANCE,Recharge batteries after use,Audio
+RES013,Main Auditorium,EVENT_SPACE,Campus Center,200,AVAILABLE,Event approval required 2 weeks prior,true
+RES014,Seminar Hall A,EVENT_SPACE,Business School,80,AVAILABLE,No outside catering,false

@@ -35,13 +35,15 @@ public class CampusBookingApplication extends Application {
         // 1. Wire the SceneManager to the primary stage
         SceneManager.init(primaryStage);
 
-        // 2. Seed default users if users.csv is empty
+        // 2. Seed default users and resources if their CSVs are empty
         try {
-            new DataInitializerService().seedDefaultUsers();
+            DataInitializerService initializer = new DataInitializerService();
+            initializer.seedDefaultUsers();
+            initializer.seedDefaultResources();
         } catch (Exception e) {
             // Non-fatal: log to stderr and continue; user can still log in if
             // the CSV already has data, or the error will surface on login.
-            System.err.println("[WARN] Could not seed default users: " + e.getMessage());
+            System.err.println("[WARN] Could not seed default data: " + e.getMessage());
         }
 
         // 3. Show Login screen

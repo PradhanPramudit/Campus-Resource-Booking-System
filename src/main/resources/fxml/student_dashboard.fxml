@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -11,7 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <!--
-    student_dashboard.fxml – Phase 5
+    student_dashboard.fxml – Phase 6
     Controller : com.campusbookingsystem.controller.StudentDashboardController
 -->
 <BorderPane
@@ -22,9 +29,7 @@
         prefWidth="1280"
         prefHeight="720">
 
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- TOP – Navigation bar                                                -->
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TOP – Navigation bar -->
     <top>
         <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="0">
             <Label text="🎓  IIMS UniVerse" styleClass="navbar-brand"/>
@@ -38,9 +43,7 @@
         </HBox>
     </top>
 
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- LEFT – Sidebar navigation                                           -->
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- LEFT – Sidebar navigation -->
     <left>
         <VBox styleClass="sidebar" prefWidth="220" spacing="4">
             <padding>
@@ -49,12 +52,16 @@
 
             <Label text="NAVIGATION" styleClass="sidebar-heading"/>
 
-            <Button text="📋  My Bookings"          styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="🔍  Browse Resources"     styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="📚  Study Rooms"          styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="💻  Laboratories"         styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="🎥  Equipment"            styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="🎪  Event Spaces"         styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="📋  My Bookings"          styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showMyBookingsView"/>
+            <Button text="🔍  Browse Resources"     styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showBrowseResourcesView"/>
+            
+            <Label text="QUICK FILTERS" styleClass="sidebar-heading">
+                <padding><Insets top="12"/></padding>
+            </Label>
+            <Button text="📚  Study Rooms"          styleClass="sidebar-btn" maxWidth="Infinity" onAction="#filterStudyRooms"/>
+            <Button text="💻  Laboratories"         styleClass="sidebar-btn" maxWidth="Infinity" onAction="#filterLaboratories"/>
+            <Button text="🎥  Equipment"            styleClass="sidebar-btn" maxWidth="Infinity" onAction="#filterEquipment"/>
+            <Button text="🎪  Event Spaces"         styleClass="sidebar-btn" maxWidth="Infinity" onAction="#filterEventSpaces"/>
 
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
@@ -65,44 +72,126 @@
         </VBox>
     </left>
 
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- CENTER – Main content                                               -->
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- CENTER – Main content (StackPane for swapping views) -->
     <center>
-        <VBox styleClass="dashboard-content" spacing="24">
-            <padding>
-                <Insets top="40" right="48" bottom="40" left="48"/>
-            </padding>
-
-            <!-- Page heading -->
-            <VBox spacing="6">
-                <Label text="Student Dashboard" styleClass="page-title"/>
-                <Label fx:id="roleLabel"      text="Role: STUDENT"  styleClass="page-subtitle"/>
-                <Label fx:id="userEmailLabel" text=""               styleClass="text-muted"/>
-            </VBox>
-
-            <Separator/>
-
-            <!-- Welcome card -->
-            <VBox styleClass="welcome-card" spacing="12">
+        <StackPane>
+            
+            <!-- VIEW 1: Browse Resources -->
+            <VBox fx:id="browseResourcesView" styleClass="dashboard-content" spacing="16" visible="true">
                 <padding>
-                    <Insets top="32" right="32" bottom="32" left="32"/>
+                    <Insets top="24" right="32" bottom="24" left="32"/>
                 </padding>
-                <Label text="🎓" styleClass="welcome-icon"/>
-                <Label text="Welcome to IIMS UniVerse!" styleClass="section-title"/>
-                <Label
-                        text="You are logged in as a Student. Use the navigation panel to browse available campus resources and manage your bookings."
-                        styleClass="page-subtitle"
-                        wrapText="true"/>
+
+                <!-- Page heading -->
+                <VBox spacing="4">
+                    <Label text="Browse Resources" styleClass="page-title"/>
+                    <Label text="Search, filter, and book campus resources." styleClass="page-subtitle"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Toolbar (Search, Filter, Refresh) -->
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Search resources..." prefWidth="250" styleClass="text-field"/>
+                    <ComboBox fx:id="filterComboBox" prefWidth="150" styleClass="combo-box">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="All"/>
+                                <String fx:value="Study Room"/>
+                                <String fx:value="Laboratory"/>
+                                <String fx:value="Equipment"/>
+                                <String fx:value="Event Space"/>
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="🔄 Refresh" onAction="#loadResources" styleClass="btn-outline"/>
+                </HBox>
+
+                <!-- Resource Table -->
+                <TableView fx:id="resourcesTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="resIdCol" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="resNameCol" text="Name" prefWidth="200"/>
+                        <TableColumn fx:id="resTypeCol" text="Type" prefWidth="120"/>
+                        <TableColumn fx:id="resLocationCol" text="Location" prefWidth="200"/>
+                        <TableColumn fx:id="resCapacityCol" text="Capacity" prefWidth="80"/>
+                        <TableColumn fx:id="resStatusCol" text="Status" prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+                <!-- Booking Form (Shows below table) -->
+                <VBox styleClass="welcome-card" spacing="12">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+                    <Label text="Book Selected Resource" styleClass="section-title"/>
+                    
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <VBox spacing="4">
+                            <Label text="Date" styleClass="field-label"/>
+                            <DatePicker fx:id="bookingDatePicker" prefWidth="150" promptText="Select Date"/>
+                        </VBox>
+                        
+                        <VBox spacing="4">
+                            <Label text="Start Time (HH:mm)" styleClass="field-label"/>
+                            <!-- Using ComboBoxes for predefined times -->
+                            <ComboBox fx:id="startTimeCombo" prefWidth="120" promptText="Start Time"/>
+                        </VBox>
+                        
+                        <VBox spacing="4">
+                            <Label text="End Time (HH:mm)" styleClass="field-label"/>
+                            <ComboBox fx:id="endTimeCombo" prefWidth="120" promptText="End Time"/>
+                        </VBox>
+                        
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Notes" styleClass="field-label"/>
+                            <TextField fx:id="notesField" promptText="Optional notes (e.g., purpose)"/>
+                        </VBox>
+                        
+                        <VBox alignment="BOTTOM_CENTER" prefHeight="48">
+                            <Button text="📅 Book Now" styleClass="btn-primary" onAction="#handleBookResource"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
             </VBox>
 
-            <!-- Quick-action row -->
-            <HBox spacing="16">
-                <Button text="📋  View My Bookings"    styleClass="btn-primary"  prefWidth="200"/>
-                <Button text="🔍  Browse Resources"    styleClass="btn-outline"  prefWidth="200"/>
-                <Button text="📅  Make a Booking"      styleClass="btn-outline"  prefWidth="200"/>
-            </HBox>
-        </VBox>
+            <!-- VIEW 2: My Bookings -->
+            <VBox fx:id="myBookingsView" styleClass="dashboard-content" spacing="16" visible="false">
+                <padding>
+                    <Insets top="24" right="32" bottom="24" left="32"/>
+                </padding>
+
+                <!-- Page heading -->
+                <VBox spacing="4">
+                    <Label text="My Bookings" styleClass="page-title"/>
+                    <Label text="Manage your pending and past bookings." styleClass="page-subtitle"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Toolbar (Refresh, Cancel) -->
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button text="🔄 Refresh" onAction="#loadBookings" styleClass="btn-outline"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="❌ Cancel Selected Booking" onAction="#handleCancelBooking" styleClass="btn-primary" style="-fx-background-color: #EF4444;"/>
+                </HBox>
+
+                <!-- Bookings Table -->
+                <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="bkIdCol" text="Booking ID" prefWidth="90"/>
+                        <TableColumn fx:id="bkResourceCol" text="Resource Name" prefWidth="200"/>
+                        <TableColumn fx:id="bkDateCol" text="Date" prefWidth="100"/>
+                        <TableColumn fx:id="bkStartCol" text="Start Time" prefWidth="100"/>
+                        <TableColumn fx:id="bkEndCol" text="End Time" prefWidth="100"/>
+                        <TableColumn fx:id="bkStatusCol" text="Status" prefWidth="100"/>
+                        <TableColumn fx:id="bkNotesCol" text="Notes" prefWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </StackPane>
     </center>
 
 </BorderPane>
