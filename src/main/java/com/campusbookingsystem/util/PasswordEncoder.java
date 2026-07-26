@@ -3,41 +3,56 @@ package com.campusbookingsystem.util;
 /**
  * Utility class for encoding and verifying user passwords.
  *
- * <p>In Phase 2 this class will implement a one-way hashing algorithm
- * (e.g. BCrypt or PBKDF2) so that plain-text passwords are never stored
- * in the CSV data files.</p>
+ * <p>The hashing algorithm (BCrypt or PBKDF2) will be selected and implemented
+ * in Phase 4 when the authentication service is built.  Method signatures are
+ * defined here so that all callers can be written against this API without
+ * waiting for the implementation.</p>
  *
- * <p>This class is not instantiable; all methods will be static.</p>
+ * <p>This class is not instantiable; all methods are static.</p>
  *
  * @author  IIMS Development Team
- * @version 1.0-SNAPSHOT (Phase 1)
+ * @version 3.0-SNAPSHOT (Phase 3)
  */
 public final class PasswordEncoder {
+
+    // -------------------------------------------------------------------------
+    // Private constructor – utility class, not instantiable
+    // -------------------------------------------------------------------------
 
     private PasswordEncoder() {
         throw new UnsupportedOperationException("PasswordEncoder is a utility class and cannot be instantiated.");
     }
 
+    // -------------------------------------------------------------------------
+    // Method signatures (Phase 4 implementation pending)
+    // -------------------------------------------------------------------------
+
     /**
-     * Hashes a plain-text password using a secure one-way algorithm.
+     * Encodes (hashes) a plain-text password using a secure one-way algorithm.
      *
-     * @param plainTextPassword the raw password supplied by the user
-     * @return a hashed representation of the password
+     * <p>Will be implemented in Phase 4 using BCrypt or PBKDF2 with a random
+     * salt so that identical passwords produce different hashes.</p>
+     *
+     * @param plainTextPassword the raw password supplied by the user;
+     *                          must not be {@code null} or blank
+     * @return a secure hash of the password suitable for storage in the CSV file
+     * @throws UnsupportedOperationException until Phase 4 implementation is complete
      */
     public static String encode(String plainTextPassword) {
-        // Phase 2 – implement BCrypt / PBKDF2 hashing
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        throw new UnsupportedOperationException("Not implemented yet – Phase 4");
     }
 
     /**
-     * Verifies that a plain-text password matches a previously hashed password.
+     * Verifies whether a plain-text password matches a previously encoded hash.
+     *
+     * <p>Will be implemented in Phase 4 alongside {@link #encode(String)}.</p>
      *
      * @param plainTextPassword the raw password to verify
-     * @param hashedPassword    the stored hashed password to compare against
-     * @return {@code true} if the passwords match; {@code false} otherwise
+     * @param encodedPassword   the stored hash to compare against
+     * @return {@code true} if the password matches the hash; {@code false} otherwise
+     * @throws UnsupportedOperationException until Phase 4 implementation is complete
      */
-    public static boolean matches(String plainTextPassword, String hashedPassword) {
-        // Phase 2 – implement comparison using the chosen hashing algorithm
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static boolean verify(String plainTextPassword, String encodedPassword) {
+        throw new UnsupportedOperationException("Not implemented yet – Phase 4");
     }
 }

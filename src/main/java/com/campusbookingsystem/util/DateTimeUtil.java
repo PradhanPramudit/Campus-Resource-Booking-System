@@ -1,80 +1,171 @@
 package com.campusbookingsystem.util;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 /**
- * Utility class for date and time operations used throughout the application.
+ * Utility class for formatting and parsing date/time values throughout the
+ * IIMS UniVerse application.
  *
- * <p>In Phase 2 this class will provide formatting, parsing, overlap-detection,
- * and duration-calculation helpers used by the booking and reporting layers.</p>
+ * <p>All formatters use the patterns defined in {@link Constants}:
+ * <ul>
+ *   <li>Date pattern    – {@value Constants#DATE_PATTERN}</li>
+ *   <li>Time pattern    – {@value Constants#TIME_PATTERN}</li>
+ *   <li>DateTime pattern – {@value Constants#DATE_TIME_PATTERN}</li>
+ * </ul>
+ * </p>
  *
- * <p>This class is not instantiable; all methods will be static.</p>
+ * <p>This class is not instantiable; all methods are static.</p>
  *
  * @author  IIMS Development Team
- * @version 1.0-SNAPSHOT (Phase 1)
+ * @version 3.0-SNAPSHOT (Phase 3)
  */
 public final class DateTimeUtil {
+
+    // -------------------------------------------------------------------------
+    // Formatters (created once; DateTimeFormatter is thread-safe)
+    // -------------------------------------------------------------------------
+
+    private static final DateTimeFormatter DATE_FORMATTER =
+            DateTimeFormatter.ofPattern(Constants.DATE_PATTERN);
+
+    private static final DateTimeFormatter TIME_FORMATTER =
+            DateTimeFormatter.ofPattern(Constants.TIME_PATTERN);
+
+    private static final DateTimeFormatter DATE_TIME_FORMATTER =
+            DateTimeFormatter.ofPattern(Constants.DATE_TIME_PATTERN);
+
+    // -------------------------------------------------------------------------
+    // Private constructor – utility class, not instantiable
+    // -------------------------------------------------------------------------
 
     private DateTimeUtil() {
         throw new UnsupportedOperationException("DateTimeUtil is a utility class and cannot be instantiated.");
     }
 
+    // -------------------------------------------------------------------------
+    // Formatting
+    // -------------------------------------------------------------------------
+
     /**
-     * Formats a {@link LocalDateTime} as a human-readable display string.
+     * Formats a {@link LocalDate} using the application date pattern
+     * ({@value Constants#DATE_PATTERN}).
      *
-     * @param dateTime the date-time value to format
-     * @return a formatted string, e.g. {@code "25 Jul 2026  10:30"}
+     * @param date the date to format; must not be {@code null}
+     * @return the formatted date string, e.g. {@code "26/07/2026"}
+     * @throws IllegalArgumentException if {@code date} is {@code null}
      */
-    public static String format(LocalDateTime dateTime) {
-        // Phase 2 – use DateTimeFormatter with the application's locale
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static String formatDate(LocalDate date) {
+        if (date == null) {
+            throw new IllegalArgumentException("date must not be null");
+        }
+        return date.format(DATE_FORMATTER);
     }
 
     /**
-     * Parses an ISO-8601 date-time string into a {@link LocalDateTime}.
+     * Formats a {@link LocalTime} using the application time pattern
+     * ({@value Constants#TIME_PATTERN}).
      *
-     * @param isoDateTime the string to parse, e.g. {@code "2026-07-25T10:30:00"}
-     * @return the corresponding {@link LocalDateTime}
+     * @param time the time to format; must not be {@code null}
+     * @return the formatted time string, e.g. {@code "09:30"}
+     * @throws IllegalArgumentException if {@code time} is {@code null}
      */
-    public static LocalDateTime parse(String isoDateTime) {
-        // Phase 2 – delegate to LocalDateTime.parse(isoDateTime)
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static String formatTime(LocalTime time) {
+        if (time == null) {
+            throw new IllegalArgumentException("time must not be null");
+        }
+        return time.format(TIME_FORMATTER);
     }
 
     /**
-     * Returns the current date and time according to the system clock.
+     * Formats a {@link LocalDateTime} using the application date-time pattern
+     * ({@value Constants#DATE_TIME_PATTERN}).
      *
-     * @return the current {@link LocalDateTime}
+     * @param dateTime the date-time to format; must not be {@code null}
+     * @return the formatted string, e.g. {@code "26/07/2026 09:30"}
+     * @throws IllegalArgumentException if {@code dateTime} is {@code null}
+     */
+    public static String formatDateTime(LocalDateTime dateTime) {
+        if (dateTime == null) {
+            throw new IllegalArgumentException("dateTime must not be null");
+        }
+        return dateTime.format(DATE_TIME_FORMATTER);
+    }
+
+    // -------------------------------------------------------------------------
+    // Parsing
+    // -------------------------------------------------------------------------
+
+    /**
+     * Parses a date string using the application date pattern
+     * ({@value Constants#DATE_PATTERN}).
+     *
+     * @param dateString the string to parse, e.g. {@code "26/07/2026"}
+     * @return the parsed {@link LocalDate}
+     * @throws IllegalArgumentException if {@code dateString} is {@code null} or blank
+     * @throws DateTimeParseException   if the string does not match the expected pattern
+     */
+    public static LocalDate parseDate(String dateString) {
+        if (ValidationUtil.isNullOrEmpty(dateString)) {
+            throw new IllegalArgumentException("dateString must not be null or empty");
+        }
+        return LocalDate.parse(dateString.trim(), DATE_FORMATTER);
+    }
+
+    /**
+     * Parses a time string using the application time pattern
+     * ({@value Constants#TIME_PATTERN}).
+     *
+     * @param timeString the string to parse, e.g. {@code "09:30"}
+     * @return the parsed {@link LocalTime}
+     * @throws IllegalArgumentException if {@code timeString} is {@code null} or blank
+     * @throws DateTimeParseException   if the string does not match the expected pattern
+     */
+    public static LocalTime parseTime(String timeString) {
+        if (ValidationUtil.isNullOrEmpty(timeString)) {
+            throw new IllegalArgumentException("timeString must not be null or empty");
+        }
+        return LocalTime.parse(timeString.trim(), TIME_FORMATTER);
+    }
+
+    /**
+     * Parses a date-time string using the application date-time pattern
+     * ({@value Constants#DATE_TIME_PATTERN}).
+     *
+     * @param dateTimeString the string to parse, e.g. {@code "26/07/2026 09:30"}
+     * @return the parsed {@link LocalDateTime}
+     * @throws IllegalArgumentException if {@code dateTimeString} is {@code null} or blank
+     * @throws DateTimeParseException   if the string does not match the expected pattern
+     */
+    public static LocalDateTime parseDateTime(String dateTimeString) {
+        if (ValidationUtil.isNullOrEmpty(dateTimeString)) {
+            throw new IllegalArgumentException("dateTimeString must not be null or empty");
+        }
+        return LocalDateTime.parse(dateTimeString.trim(), DATE_TIME_FORMATTER);
+    }
+
+    // -------------------------------------------------------------------------
+    // Convenience
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns the current date and time.
+     *
+     * @return {@link LocalDateTime#now()}
      */
     public static LocalDateTime now() {
-        // Phase 2 – return LocalDateTime.now()
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        return LocalDateTime.now();
     }
 
     /**
-     * Determines whether two time intervals overlap.
+     * Returns today's date.
      *
-     * @param startA start of the first interval
-     * @param endA   end of the first interval
-     * @param startB start of the second interval
-     * @param endB   end of the second interval
-     * @return {@code true} if the intervals overlap; {@code false} otherwise
+     * @return {@link LocalDate#now()}
      */
-    public static boolean overlaps(LocalDateTime startA, LocalDateTime endA,
-                                   LocalDateTime startB, LocalDateTime endB) {
-        // Phase 2 – implement: startA < endB && startB < endA
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
-    }
-
-    /**
-     * Calculates the duration between two date-time values in minutes.
-     *
-     * @param start the start date-time
-     * @param end   the end date-time
-     * @return the duration in minutes
-     */
-    public static long durationInMinutes(LocalDateTime start, LocalDateTime end) {
-        // Phase 2 – return ChronoUnit.MINUTES.between(start, end)
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static LocalDate today() {
+        return LocalDate.now();
     }
 }

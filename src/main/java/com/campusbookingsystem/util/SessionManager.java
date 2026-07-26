@@ -1,88 +1,118 @@
 package com.campusbookingsystem.util;
 
+import com.campusbookingsystem.model.user.User;
+
 /**
- * In-memory session manager that tracks the currently authenticated user.
+ * Singleton-style in-memory session manager for the IIMS UniVerse application.
  *
- * <p>In Phase 2 this class will store the logged-in user's ID, name, and role
- * after successful authentication, and expose helper methods for role-based
- * access control across controllers.</p>
+ * <p>Tracks the single user who is currently logged in.  This class holds no
+ * authentication logic; that responsibility belongs to the service layer (Phase 4).
+ * Controllers call {@link #login(User)} after a successful credential check and
+ * {@link #logout()} when the user exits.</p>
  *
- * <p>This class is not instantiable; all state and methods will be static.
- * Only one user session is active at any given time.</p>
+ * <p>This class is not instantiable; all state and methods are static.</p>
  *
  * @author  IIMS Development Team
- * @version 1.0-SNAPSHOT (Phase 1)
+ * @version 3.0-SNAPSHOT (Phase 3)
  */
 public final class SessionManager {
 
-    /** ID of the currently logged-in user, or {@code null} if no session is active. */
-    private static String currentUserId;
+    // -------------------------------------------------------------------------
+    // Session state
+    // -------------------------------------------------------------------------
 
-    /** Display name of the currently logged-in user. */
-    private static String currentUserName;
+    /**
+     * The currently logged-in user, or {@code null} when no session is active.
+     */
+    private static User currentUser;
 
-    /** Role of the currently logged-in user (e.g. STUDENT, STAFF, ADMIN). */
-    private static String currentUserRole;
+    // -------------------------------------------------------------------------
+    // Private constructor – utility class, not instantiable
+    // -------------------------------------------------------------------------
 
     private SessionManager() {
         throw new UnsupportedOperationException("SessionManager is a utility class and cannot be instantiated.");
     }
 
+    // -------------------------------------------------------------------------
+    // Session lifecycle
+    // -------------------------------------------------------------------------
+
     /**
-     * Stores session data after a successful login.
+     * Starts a new session for the given user.
      *
-     * @param userId   the authenticated user's unique ID
-     * @param userName the authenticated user's display name
-     * @param role     the authenticated user's role
+     * <p>No credential verification is performed here; this method simply
+     * stores the reference.  Authentication is handled by the service layer.</p>
+     *
+     * @param user the authenticated {@link User} to store; must not be {@code null}
+     * @throws IllegalArgumentException if {@code user} is {@code null}
      */
-    public static void login(String userId, String userName, String role) {
-        // Phase 2 – populate currentUserId, currentUserName, currentUserRole
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static void login(User user) {
+        if (user == null) {
+            throw new IllegalArgumentException("Cannot start a session with a null user.");
+        }
+        currentUser = user;
     }
 
-    /** Clears all session data on logout. */
+    /**
+     * Ends the current session by clearing the stored user reference.
+     *
+     * <p>Safe to call even when no session is active (no-op in that case).</p>
+     */
     public static void logout() {
-        // Phase 2 – set all static fields to null
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        currentUser = null;
+    }
+
+    // -------------------------------------------------------------------------
+    // Session queries
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns the currently logged-in user.
+     *
+     * @return the current {@link User}, or {@code null} if no session is active
+     */
+    public static User getCurrentUser() {
+        return currentUser;
     }
 
     /**
      * Returns {@code true} if a user session is currently active.
      *
-     * @return {@code true} if logged in; {@code false} otherwise
+     * @return {@code true} if a user is logged in; {@code false} otherwise
      */
     public static boolean isLoggedIn() {
-        // Phase 2 – return currentUserId != null
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        return currentUser != null;
     }
 
     /**
-     * Returns the ID of the currently logged-in user.
+     * Convenience method: returns the current user's ID, or {@code null}
+     * if no session is active.
      *
-     * @return the current user ID, or {@code null} if no session is active
+     * @return the logged-in user's ID, or {@code null}
      */
     public static String getCurrentUserId() {
-        // Phase 2 – return currentUserId
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        return currentUser != null ? currentUser.getUserId() : null;
     }
 
     /**
-     * Returns the display name of the currently logged-in user.
+     * Convenience method: returns the current user's display name, or
+     * {@code null} if no session is active.
      *
-     * @return the current user name, or {@code null} if no session is active
+     * @return the logged-in user's full name, or {@code null}
      */
     public static String getCurrentUserName() {
-        // Phase 2 – return currentUserName
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        return currentUser != null ? currentUser.getFullName() : null;
     }
 
     /**
-     * Returns the role of the currently logged-in user.
+     * Convenience method: returns the string representation of the current
+     * user's role (e.g. {@code "STUDENT"}), or {@code null} if no session
+     * is active.
      *
-     * @return the current user role, or {@code null} if no session is active
+     * @return the logged-in user's role as a string, or {@code null}
      */
     public static String getCurrentUserRole() {
-        // Phase 2 – return currentUserRole
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+        return currentUser != null ? currentUser.getRole().name() : null;
     }
 }

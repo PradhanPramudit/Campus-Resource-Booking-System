@@ -1,65 +1,84 @@
 package com.campusbookingsystem.util;
 
 import java.nio.file.Path;
+import java.util.List;
 
 /**
  * General-purpose file I/O utility class.
  *
- * <p>In Phase 2 this class will handle common file operations such as
- * checking file existence, creating directories, copying files, and
- * resolving resource paths within the application's data directory.</p>
+ * <p>Provides method signatures for the file operations required by the CSV
+ * persistence layer.  Implementations will be added in Phase 4 when
+ * repository classes are built.</p>
  *
- * <p>This class is not instantiable; all methods will be static.</p>
+ * <p>This class is not instantiable; all methods are static.</p>
  *
  * @author  IIMS Development Team
- * @version 1.0-SNAPSHOT (Phase 1)
+ * @version 3.0-SNAPSHOT (Phase 3)
  */
 public final class FileUtil {
+
+    // -------------------------------------------------------------------------
+    // Private constructor – utility class, not instantiable
+    // -------------------------------------------------------------------------
 
     private FileUtil() {
         throw new UnsupportedOperationException("FileUtil is a utility class and cannot be instantiated.");
     }
 
+    // -------------------------------------------------------------------------
+    // Method signatures (Phase 4 implementation pending)
+    // -------------------------------------------------------------------------
+
     /**
-     * Returns {@code true} if the file or directory at the given path exists.
+     * Reads all text lines from the specified file path.
      *
-     * @param path the path to check
-     * @return {@code true} if the path exists; {@code false} otherwise
+     * <p>Will be implemented in Phase 4 using {@code Files.readAllLines()}.</p>
+     *
+     * @param filePath the absolute path to the file to read
+     * @return a list of strings, one per line
+     * @throws UnsupportedOperationException until Phase 4 implementation is complete
      */
-    public static boolean exists(Path path) {
-        // Phase 2 – delegate to Files.exists(path)
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static List<String> readAllLines(Path filePath) {
+        throw new UnsupportedOperationException("Not implemented yet – Phase 4");
     }
 
     /**
-     * Creates the directory (and any missing parent directories) at the given path.
+     * Writes the given list of lines to the specified file path, overwriting
+     * any existing content.
      *
-     * @param path the directory path to create
+     * <p>Will be implemented in Phase 4 using {@code Files.write()}.</p>
+     *
+     * @param filePath the absolute path to the file to write
+     * @param lines    the lines to write; each element becomes one line
+     * @throws UnsupportedOperationException until Phase 4 implementation is complete
      */
-    public static void createDirectories(Path path) {
-        // Phase 2 – delegate to Files.createDirectories(path)
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static void writeAllLines(Path filePath, List<String> lines) {
+        throw new UnsupportedOperationException("Not implemented yet – Phase 4");
     }
 
     /**
-     * Reads the entire contents of a text file into a single {@code String}.
+     * Appends a single line of text to the specified file.
      *
-     * @param path the path to the text file
-     * @return the file contents as a {@code String}
+     * <p>Will be implemented in Phase 4.</p>
+     *
+     * @param filePath the absolute path to the target file
+     * @param line     the line to append
+     * @throws UnsupportedOperationException until Phase 4 implementation is complete
      */
-    public static String readFileAsString(Path path) {
-        // Phase 2 – implement using Files.readString(path, StandardCharsets.UTF_8)
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static void appendLine(Path filePath, String line) {
+        throw new UnsupportedOperationException("Not implemented yet – Phase 4");
     }
 
     /**
-     * Resolves a data-directory path relative to the application's working directory.
+     * Returns {@code true} if a file exists at the given path.
      *
-     * @param relativePath a path fragment relative to the {@code data/} directory
-     * @return the resolved absolute {@link Path}
+     * <p>Will be implemented in Phase 4 using {@code Files.exists()}.</p>
+     *
+     * @param filePath the path to check
+     * @return {@code true} if the file exists; {@code false} otherwise
+     * @throws UnsupportedOperationException until Phase 4 implementation is complete
      */
-    public static Path resolveDataPath(String relativePath) {
-        // Phase 2 – resolve against Constants.DataFiles paths
-        throw new UnsupportedOperationException("Not yet implemented – Phase 2");
+    public static boolean fileExists(Path filePath) {
+        throw new UnsupportedOperationException("Not implemented yet – Phase 4");
     }
 }
