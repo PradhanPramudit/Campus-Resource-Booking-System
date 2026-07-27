@@ -1,7 +1,7 @@
 package com.campusbookingsystem.controller;
 
 import com.campusbookingsystem.model.enums.BookingStatus;
-import com.campusbookingsystem.model.enums.ResourceStatus;
+
 import com.campusbookingsystem.model.user.User;
 import com.campusbookingsystem.service.AuthenticationService;
 import com.campusbookingsystem.service.BookingService;

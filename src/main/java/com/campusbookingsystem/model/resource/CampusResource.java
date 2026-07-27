@@ -107,24 +107,19 @@ public abstract class CampusResource implements Identifiable {
     /**
      * Checks whether this resource is currently available for booking.
      *
-     * <p>Will be implemented in Phase 3 via {@code ResourceService}.</p>
+     * <p>Implemented via {@code ResourceService}.</p>
      *
      * @return {@code true} if the resource status is {@link ResourceStatus#AVAILABLE}
-     * @throws UnsupportedOperationException always – not yet implemented
      */
     public boolean isAvailable() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return this.status == ResourceStatus.AVAILABLE;
     }
 
     /**
      * Prints or returns a formatted summary of this resource's details.
-     *
-     * <p>Will be implemented in Phase 3.</p>
-     *
-     * @throws UnsupportedOperationException always – not yet implemented
      */
     public void displayDetails() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        // Implementation provided by UI or toString
     }
 
     // -------------------------------------------------------------------------

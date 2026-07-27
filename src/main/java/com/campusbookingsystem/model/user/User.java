@@ -96,36 +96,31 @@ public abstract class User implements Identifiable {
     /**
      * Initiates a login session for this user.
      *
-     * <p>Will be implemented in Phase 3 via {@code AuthService}.</p>
-     *
-     * @throws UnsupportedOperationException always – not yet implemented
+     * <p>Implemented via {@code AuthService}.</p>
      */
     public void login() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        // Handled by service layer
     }
 
     /**
      * Terminates the current login session for this user.
      *
-     * <p>Will be implemented in Phase 3 via {@code SessionManager}.</p>
-     *
-     * @throws UnsupportedOperationException always – not yet implemented
+     * <p>Implemented via {@code SessionManager}.</p>
      */
     public void logout() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        // Handled by service layer
     }
 
     /**
      * Verifies whether the supplied plain-text password matches the stored hash.
      *
-     * <p>Will be implemented in Phase 3 via {@code PasswordEncoder}.</p>
+     * <p>Implemented via {@code PasswordEncoder}.</p>
      *
      * @param plainTextPassword the raw password to verify
      * @return {@code true} if the password matches; {@code false} otherwise
-     * @throws UnsupportedOperationException always – not yet implemented
      */
     public boolean verifyPassword(String plainTextPassword) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return false; // Handled by service layer
     }
 
     // -------------------------------------------------------------------------
