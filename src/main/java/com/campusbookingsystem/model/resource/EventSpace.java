@@ -24,7 +24,7 @@ public class EventSpace extends CampusResource {
      * Indicates whether a raised stage is available in the event space.
      * {@code true} if a stage is present; {@code false} otherwise.
      */
-    private boolean stageAvailable;
+    private boolean hasStage;
 
     // -------------------------------------------------------------------------
     // Constructors
@@ -49,7 +49,7 @@ public class EventSpace extends CampusResource {
      * @param capacity      maximum number of attendees
      * @param bookingRules  free-text usage/booking policies
      * @param status        current {@link ResourceStatus}
-     * @param stageAvailable {@code true} if a stage is available in the venue
+     * @param hasStage {@code true} if a stage is available in the venue
      */
     public EventSpace(String resourceId,
                       String resourceName,
@@ -57,10 +57,10 @@ public class EventSpace extends CampusResource {
                       int capacity,
                       String bookingRules,
                       ResourceStatus status,
-                      boolean stageAvailable) {
+                      boolean hasStage) {
         super(resourceId, resourceName, location, capacity, bookingRules,
               status, ResourceType.EVENT_SPACE);
-        this.stageAvailable = stageAvailable;
+        this.hasStage = hasStage;
     }
 
     // -------------------------------------------------------------------------
@@ -72,17 +72,17 @@ public class EventSpace extends CampusResource {
      *
      * @return stage availability flag
      */
-    public boolean isStageAvailable() {
-        return stageAvailable;
+    public boolean isHasStage() {
+        return hasStage;
     }
 
     /**
      * Sets the stage availability flag.
      *
-     * @param stageAvailable {@code true} if a stage is present
+     * @param hasStage {@code true} if a stage is present
      */
-    public void setStageAvailable(boolean stageAvailable) {
-        this.stageAvailable = stageAvailable;
+    public void setHasStage(boolean hasStage) {
+        this.hasStage = hasStage;
     }
 
     // -------------------------------------------------------------------------
@@ -103,7 +103,7 @@ public class EventSpace extends CampusResource {
                 ", capacity="       + getCapacity()     +
                 ", status="         + getStatus()       +
                 ", resourceType="   + getResourceType() +
-                ", stageAvailable=" + stageAvailable    +
+                ", hasStage=" + hasStage    +
                 '}';
     }
 }

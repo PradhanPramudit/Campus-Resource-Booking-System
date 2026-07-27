@@ -162,13 +162,13 @@ public class ResourceRepository extends BaseRepository<CampusResource> {
      */
     private static String resolveExtraField(CampusResource entity) {
         if (entity instanceof StudyRoom sr) {
-            return String.valueOf(sr.isHasProjector());
+            return String.valueOf(sr.isHasWhiteboard());
         } else if (entity instanceof Laboratory lab) {
-            return String.valueOf(lab.getComputerCount());
+            return String.valueOf(lab.getNumberOfComputers());
         } else if (entity instanceof Equipment eq) {
             return eq.getEquipmentCategory() != null ? eq.getEquipmentCategory() : "";
         } else if (entity instanceof EventSpace es) {
-            return String.valueOf(es.isStageAvailable());
+            return String.valueOf(es.isHasStage());
         }
         return "";
     }

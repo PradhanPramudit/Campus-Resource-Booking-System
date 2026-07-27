@@ -21,10 +21,10 @@ public class StudyRoom extends CampusResource {
     // -------------------------------------------------------------------------
 
     /**
-     * Indicates whether the study room is equipped with a projector.
-     * {@code true} if a projector is present; {@code false} otherwise.
+     * Indicates whether the study room is equipped with a whiteboard.
+     * {@code true} if a whiteboard is present; {@code false} otherwise.
      */
-    private boolean hasProjector;
+    private boolean hasWhiteboard;
 
     // -------------------------------------------------------------------------
     // Constructors
@@ -49,7 +49,7 @@ public class StudyRoom extends CampusResource {
      * @param capacity     maximum number of occupants
      * @param bookingRules free-text usage/booking policies
      * @param status       current {@link ResourceStatus}
-     * @param hasProjector {@code true} if a projector is installed in the room
+     * @param hasWhiteboard {@code true} if a whiteboard is installed in the room
      */
     public StudyRoom(String resourceId,
                      String resourceName,
@@ -57,10 +57,10 @@ public class StudyRoom extends CampusResource {
                      int capacity,
                      String bookingRules,
                      ResourceStatus status,
-                     boolean hasProjector) {
+                     boolean hasWhiteboard) {
         super(resourceId, resourceName, location, capacity, bookingRules,
               status, ResourceType.STUDY_ROOM);
-        this.hasProjector = hasProjector;
+        this.hasWhiteboard = hasWhiteboard;
     }
 
     // -------------------------------------------------------------------------
@@ -68,21 +68,21 @@ public class StudyRoom extends CampusResource {
     // -------------------------------------------------------------------------
 
     /**
-     * Returns {@code true} if the study room has a projector.
+     * Returns {@code true} if the study room has a whiteboard.
      *
-     * @return projector availability flag
+     * @return whiteboard availability flag
      */
-    public boolean isHasProjector() {
-        return hasProjector;
+    public boolean isHasWhiteboard() {
+        return hasWhiteboard;
     }
 
     /**
-     * Sets the projector availability flag.
+     * Sets the whiteboard availability flag.
      *
-     * @param hasProjector {@code true} if a projector is installed
+     * @param hasWhiteboard {@code true} if a whiteboard is installed
      */
-    public void setHasProjector(boolean hasProjector) {
-        this.hasProjector = hasProjector;
+    public void setHasWhiteboard(boolean hasWhiteboard) {
+        this.hasWhiteboard = hasWhiteboard;
     }
 
     // -------------------------------------------------------------------------
@@ -103,7 +103,7 @@ public class StudyRoom extends CampusResource {
                 ", capacity="      + getCapacity()     +
                 ", status="        + getStatus()       +
                 ", resourceType="  + getResourceType() +
-                ", hasProjector="  + hasProjector      +
+                ", hasWhiteboard="  + hasWhiteboard      +
                 '}';
     }
 }

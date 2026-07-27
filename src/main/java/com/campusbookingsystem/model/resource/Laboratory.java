@@ -24,7 +24,7 @@ public class Laboratory extends CampusResource {
      * The number of computer workstations (or scientific workstations)
      * available in the laboratory.
      */
-    private int computerCount;
+    private int numberOfComputers;
 
     // -------------------------------------------------------------------------
     // Constructors
@@ -49,7 +49,7 @@ public class Laboratory extends CampusResource {
      * @param capacity      maximum number of occupants
      * @param bookingRules  free-text usage/booking policies
      * @param status        current {@link ResourceStatus}
-     * @param computerCount number of computer workstations in the lab
+     * @param numberOfComputers number of computer workstations in the lab
      */
     public Laboratory(String resourceId,
                       String resourceName,
@@ -57,10 +57,10 @@ public class Laboratory extends CampusResource {
                       int capacity,
                       String bookingRules,
                       ResourceStatus status,
-                      int computerCount) {
+                      int numberOfComputers) {
         super(resourceId, resourceName, location, capacity, bookingRules,
               status, ResourceType.LABORATORY);
-        this.computerCount = computerCount;
+        this.numberOfComputers = numberOfComputers;
     }
 
     // -------------------------------------------------------------------------
@@ -72,17 +72,17 @@ public class Laboratory extends CampusResource {
      *
      * @return the computer count
      */
-    public int getComputerCount() {
-        return computerCount;
+    public int getNumberOfComputers() {
+        return numberOfComputers;
     }
 
     /**
      * Sets the number of computer workstations in the laboratory.
      *
-     * @param computerCount the new computer count
+     * @param numberOfComputers the new computer count
      */
-    public void setComputerCount(int computerCount) {
-        this.computerCount = computerCount;
+    public void setNumberOfComputers(int numberOfComputers) {
+        this.numberOfComputers = numberOfComputers;
     }
 
     // -------------------------------------------------------------------------
@@ -103,7 +103,7 @@ public class Laboratory extends CampusResource {
                 ", capacity="      + getCapacity()     +
                 ", status="        + getStatus()       +
                 ", resourceType="  + getResourceType() +
-                ", computerCount=" + computerCount     +
+                ", numberOfComputers=" + numberOfComputers     +
                 '}';
     }
 }
