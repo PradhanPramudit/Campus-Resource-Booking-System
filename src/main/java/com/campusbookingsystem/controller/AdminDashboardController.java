@@ -13,6 +13,7 @@ import com.campusbookingsystem.util.SceneManager;
 import com.campusbookingsystem.util.SessionManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -24,8 +25,8 @@ public class AdminDashboardController {
 
     // Views
     @FXML private VBox dashboardView;
-    @FXML private VBox userManagementView;
-    @FXML private VBox resourceManagementView;
+    @FXML private HBox userManagementView;
+    @FXML private HBox resourceManagementView;
     @FXML private VBox bookingManagementView;
     @FXML private VBox activityLogsView;
 

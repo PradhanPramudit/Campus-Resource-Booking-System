@@ -190,13 +190,13 @@ public class ResourceController implements Initializable {
         // We use default empty booking rules for new resources
         switch (type) {
             case STUDY_ROOM:
-                return new StudyRoom(id, name, loc, cap, "", status, true, false);
+                return new StudyRoom(id, name, loc, cap, "", status, true);
             case LABORATORY:
-                return new Laboratory(id, name, loc, cap, "", status, "General", true);
+                return new Laboratory(id, name, loc, cap, "", status, 0);
             case EQUIPMENT:
-                return new Equipment(id, name, loc, cap, "", status, "None", "Good");
+                return new Equipment(id, name, loc, cap, "", status, "None");
             case EVENT_SPACE:
-                return new EventSpace(id, name, loc, cap, "", status, true, true);
+                return new EventSpace(id, name, loc, cap, "", status, true);
             default:
                 throw new IllegalArgumentException("Unknown type");
         }
