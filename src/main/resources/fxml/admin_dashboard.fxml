@@ -43,81 +43,95 @@
             </padding>
 
             <Label text="ADMINISTRATION" styleClass="sidebar-heading"/>
-            <Button text="👥  User Management"      styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="🏢  Resource Management"  styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="📋  All Bookings"         styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="✅  Approve / Reject"     styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="📊  Reports &amp; Analytics" styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="📜  Activity Logs"        styleClass="sidebar-btn" maxWidth="Infinity"/>
+            <Button text="🏠  Dashboard"          styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showDashboardView"/>
+            <Button text="👥  Manage Users"       styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showUserManagementView"/>
+            <Button text="🏢  Manage Resources"   styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showResourceManagementView"/>
+            <Button text="📋  Manage Bookings"    styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showBookingManagementView"/>
+            <Button text="📜  Activity Logs"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showActivityLogsView"/>
 
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
 
             <Label text="ACCOUNT" styleClass="sidebar-heading"/>
-            <Button text="👤  My Profile"           styleClass="sidebar-btn" maxWidth="Infinity"/>
-            <Button text="🚪  Logout"               styleClass="sidebar-btn" maxWidth="Infinity" onAction="#handleLogout"/>
+            <Button text="🚪  Logout"             styleClass="sidebar-btn" maxWidth="Infinity" onAction="#handleLogout"/>
         </VBox>
     </left>
 
     <!-- CENTER – Content -->
     <center>
-        <VBox styleClass="dashboard-content" spacing="24">
-            <padding>
-                <Insets top="40" right="48" bottom="40" left="48"/>
-            </padding>
-
-            <VBox spacing="6">
-                <Label text="Admin Dashboard" styleClass="page-title"/>
-                <Label fx:id="roleLabel"      text="Role: ADMIN" styleClass="page-subtitle"/>
-                <Label fx:id="userEmailLabel" text=""            styleClass="text-muted"/>
-            </VBox>
-
-            <Separator/>
-
-            <!-- Welcome card -->
-            <VBox styleClass="welcome-card" spacing="12">
+        <StackPane>
+            <!-- VIEW 1: Dashboard Overview -->
+            <VBox fx:id="dashboardView" styleClass="dashboard-content" spacing="24" visible="true">
                 <padding>
-                    <Insets top="32" right="32" bottom="32" left="32"/>
+                    <Insets top="40" right="48" bottom="40" left="48"/>
                 </padding>
-                <Label text="⚙️" styleClass="welcome-icon"/>
-                <Label text="Welcome to IIMS UniVerse!" styleClass="section-title"/>
-                <Label
-                        text="You are logged in as an Administrator. You have full access to user management, resource configuration, booking oversight, and system reports."
-                        styleClass="page-subtitle"
-                        wrapText="true"/>
+
+                <VBox spacing="6">
+                    <Label text="Admin Dashboard" styleClass="page-title"/>
+                    <Label fx:id="roleLabel"      text="Role: ADMIN" styleClass="page-subtitle"/>
+                    <Label fx:id="userEmailLabel" text=""            styleClass="text-muted"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Welcome card -->
+                <VBox styleClass="welcome-card" spacing="12">
+                    <padding>
+                        <Insets top="32" right="32" bottom="32" left="32"/>
+                    </padding>
+                    <Label text="⚙️" styleClass="welcome-icon"/>
+                    <Label text="Welcome to IIMS UniVerse!" styleClass="section-title"/>
+                    <Label
+                            text="You are logged in as an Administrator. You have full access to user management, resource configuration, booking oversight, and system reports."
+                            styleClass="page-subtitle"
+                            wrapText="true"/>
+                </VBox>
+
+                <!-- Quick-stats row -->
+                <HBox spacing="16">
+                    <VBox styleClass="stat-card" spacing="8" prefWidth="180">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label fx:id="totalUsersLabel" text="—" styleClass="stat-number"/>
+                        <Label text="Total Users"       styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" spacing="8" prefWidth="180">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label fx:id="totalResourcesLabel" text="—" styleClass="stat-number"/>
+                        <Label text="Resources"         styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" spacing="8" prefWidth="180">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label fx:id="activeBookingsLabel" text="—" styleClass="stat-number"/>
+                        <Label text="Active Bookings"   styleClass="stat-label"/>
+                    </VBox>
+                    <VBox styleClass="stat-card" spacing="8" prefWidth="180">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <Label fx:id="pendingApprovalsLabel" text="—" styleClass="stat-number"/>
+                        <Label text="Pending Approvals" styleClass="stat-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Quick-action row -->
+                <HBox spacing="16">
+                    <Button text="👥  Manage Users"     styleClass="btn-primary"  prefWidth="200" onAction="#showUserManagementView"/>
+                    <Button text="🏢  Manage Resources" styleClass="btn-outline"  prefWidth="200" onAction="#showResourceManagementView"/>
+                    <Button text="📋  Manage Bookings"  styleClass="btn-outline"  prefWidth="200" onAction="#showBookingManagementView"/>
+                </HBox>
             </VBox>
 
-            <!-- Quick-stats row (placeholders) -->
-            <HBox spacing="16">
-                <VBox styleClass="stat-card" spacing="8" prefWidth="180">
-                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-                    <Label text="—" styleClass="stat-number"/>
-                    <Label text="Total Users"       styleClass="stat-label"/>
-                </VBox>
-                <VBox styleClass="stat-card" spacing="8" prefWidth="180">
-                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-                    <Label text="—" styleClass="stat-number"/>
-                    <Label text="Resources"         styleClass="stat-label"/>
-                </VBox>
-                <VBox styleClass="stat-card" spacing="8" prefWidth="180">
-                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-                    <Label text="—" styleClass="stat-number"/>
-                    <Label text="Active Bookings"   styleClass="stat-label"/>
-                </VBox>
-                <VBox styleClass="stat-card" spacing="8" prefWidth="180">
-                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-                    <Label text="—" styleClass="stat-number"/>
-                    <Label text="Pending Approvals" styleClass="stat-label"/>
-                </VBox>
-            </HBox>
+            <!-- VIEW 2: User Management -->
+            <fx:include fx:id="userManagementView" source="user_management.fxml" visible="false"/>
 
-            <!-- Quick-action row -->
-            <HBox spacing="16">
-                <Button text="👥  Manage Users"     styleClass="btn-primary"  prefWidth="200"/>
-                <Button text="🏢  Manage Resources" styleClass="btn-outline"  prefWidth="200"/>
-                <Button text="📊  View Reports"     styleClass="btn-outline"  prefWidth="180"/>
-            </HBox>
-        </VBox>
+            <!-- VIEW 3: Resource Management -->
+            <fx:include fx:id="resourceManagementView" source="resource.fxml" visible="false"/>
+
+            <!-- VIEW 4: Booking Management -->
+            <fx:include fx:id="bookingManagementView" source="booking.fxml" visible="false"/>
+
+            <!-- VIEW 5: Activity Logs -->
+            <fx:include fx:id="activityLogsView" source="activity_logs.fxml" visible="false"/>
+
+        </StackPane>
     </center>
 
 </BorderPane>

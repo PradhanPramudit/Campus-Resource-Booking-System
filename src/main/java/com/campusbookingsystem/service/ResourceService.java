@@ -99,4 +99,43 @@ public class ResourceService {
     public Optional<CampusResource> findById(String id) throws FileStorageException {
         return resourceRepository.findById(id);
     }
+
+    /**
+     * Adds a new resource to the system.
+     *
+     * @param resource the resource to add
+     * @throws FileStorageException if the data file cannot be read/written
+     */
+    public void addResource(CampusResource resource) throws FileStorageException {
+        resourceRepository.append(resource);
+    }
+
+    /**
+     * Updates an existing resource in the system.
+     *
+     * @param updatedResource the resource with updated fields
+     * @throws FileStorageException if the data file cannot be read/written
+     */
+    public void updateResource(CampusResource updatedResource) throws FileStorageException {
+        List<CampusResource> resources = resourceRepository.findAll();
+        for (int i = 0; i < resources.size(); i++) {
+            if (resources.get(i).getResourceId().equals(updatedResource.getResourceId())) {
+                resources.set(i, updatedResource);
+                break;
+            }
+        }
+        resourceRepository.saveAll(resources);
+    }
+
+    /**
+     * Deletes a resource from the system by its ID.
+     *
+     * @param id the resource ID to delete
+     * @throws FileStorageException if the data file cannot be read/written
+     */
+    public void deleteResource(String id) throws FileStorageException {
+        List<CampusResource> resources = resourceRepository.findAll();
+        resources.removeIf(r -> r.getResourceId().equals(id));
+        resourceRepository.saveAll(resources);
+    }
 }

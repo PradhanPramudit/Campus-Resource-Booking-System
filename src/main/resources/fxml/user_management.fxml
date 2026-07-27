@@ -8,98 +8,69 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-    user_management.fxml – Phase 1 placeholder layout
-    Controller : com.campusbookingsystem.controller.UserManagementController
-    Description: Admin screen for creating, editing, and deactivating user accounts.
-                 All data bindings will be added in Phase 2.
--->
-<BorderPane
+<HBox
         xmlns:fx="http://javafx.com/fxml/1"
         xmlns="http://javafx.com/javafx/21"
         fx:controller="com.campusbookingsystem.controller.UserManagementController"
-        styleClass="root-pane"
-        prefWidth="1280"
-        prefHeight="720">
+        spacing="30"
+        styleClass="dashboard-content">
+    
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
 
-    <top>
-        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
-            <padding><Insets top="0" right="30" bottom="0" left="30"/></padding>
-            <Label text="🎓 IIMS UniVerse" styleClass="navbar-brand"/>
-            <HBox HBox.hgrow="ALWAYS"/>
-            <Button fx:id="backButton" text="← Back" styleClass="btn-outline"/>
+    <!-- Add / Edit user form -->
+    <VBox spacing="16" prefWidth="360" styleClass="form-card">
+        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+        <Label fx:id="userFormTitleLabel" text="Add User" styleClass="page-title"/>
+
+        <VBox spacing="6">
+            <Label text="Full Name" styleClass="field-label"/>
+            <TextField fx:id="fullNameField" promptText="e.g. John Smith"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Unique login username"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Email Address" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="user@iims.edu.np"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Minimum 8 characters"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Role" styleClass="field-label"/>
+            <ComboBox fx:id="roleComboBox" promptText="Select role" maxWidth="Infinity"/>
+        </VBox>
+
+        <HBox spacing="10">
+            <Button fx:id="saveUserButton"  text="Save"  styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleSaveUser"/>
+            <Button fx:id="clearUserButton" text="Clear" styleClass="btn-outline"  HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleClearForm"/>
         </HBox>
-    </top>
+    </VBox>
 
-    <center>
-        <HBox spacing="30">
-            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
-
-            <!-- Add / Edit user form -->
-            <VBox spacing="16" prefWidth="360" styleClass="form-card">
-                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
-                <Label fx:id="userFormTitleLabel" text="Add User" styleClass="page-title"/>
-
-                <VBox spacing="6">
-                    <Label text="Full Name" styleClass="field-label"/>
-                    <TextField fx:id="fullNameField" promptText="e.g. John Smith"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Username" styleClass="field-label"/>
-                    <TextField fx:id="usernameField" promptText="Unique login username"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Email Address" styleClass="field-label"/>
-                    <TextField fx:id="emailField" promptText="user@iims.edu.np"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Password" styleClass="field-label"/>
-                    <PasswordField fx:id="passwordField" promptText="Minimum 8 characters"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Role" styleClass="field-label"/>
-                    <ComboBox fx:id="roleComboBox" promptText="Select role" maxWidth="Infinity"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Status" styleClass="field-label"/>
-                    <ComboBox fx:id="statusComboBox" promptText="Select status" maxWidth="Infinity"/>
-                </VBox>
-
-                <HBox spacing="10">
-                    <Button fx:id="saveUserButton"  text="Save"  styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                    <Button fx:id="clearUserButton" text="Clear" styleClass="btn-outline"  HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                </HBox>
-            </VBox>
-
-            <!-- Users table -->
-            <VBox spacing="12" HBox.hgrow="ALWAYS">
-                <Label text="All Users" styleClass="page-title"/>
-                <HBox spacing="10" alignment="CENTER_LEFT">
-                    <TextField fx:id="searchField" promptText="Search by name or username…" prefWidth="280"/>
-                    <ComboBox fx:id="roleFilterCombo" promptText="Filter by role" prefWidth="160"/>
-                    <Button fx:id="searchButton" text="Search" styleClass="btn-outline"/>
-                </HBox>
-                <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="uIdCol"       text="User ID"   prefWidth="110"/>
-                        <TableColumn fx:id="uNameCol"     text="Full Name" prefWidth="180"/>
-                        <TableColumn fx:id="uUsernameCol" text="Username"  prefWidth="150"/>
-                        <TableColumn fx:id="uEmailCol"    text="Email"     prefWidth="200"/>
-                        <TableColumn fx:id="uRoleCol"     text="Role"      prefWidth="100"/>
-                        <TableColumn fx:id="uStatusCol"   text="Status"    prefWidth="100"/>
-                    </columns>
-                </TableView>
-                <HBox spacing="12">
-                    <Button fx:id="editUserButton"       text="Edit Selected"       styleClass="btn-outline"/>
-                    <Button fx:id="deactivateUserButton" text="Deactivate Selected" styleClass="btn-danger"/>
-                    <Button fx:id="deleteUserButton"     text="Delete Selected"     styleClass="btn-danger"/>
-                </HBox>
-            </VBox>
+    <!-- Users table -->
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <Label text="All Users" styleClass="page-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by name or username…" prefWidth="280"/>
+            <ComboBox fx:id="roleFilterCombo" promptText="Filter by role" prefWidth="160"/>
         </HBox>
-    </center>
-
-</BorderPane>
+        <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="uIdCol"       text="User ID"   prefWidth="110"/>
+                <TableColumn fx:id="uNameCol"     text="Full Name" prefWidth="180"/>
+                <TableColumn fx:id="uUsernameCol" text="Username"  prefWidth="150"/>
+                <TableColumn fx:id="uEmailCol"    text="Email"     prefWidth="200"/>
+                <TableColumn fx:id="uRoleCol"     text="Role"      prefWidth="100"/>
+            </columns>
+        </TableView>
+        <HBox spacing="12">
+            <Button fx:id="editUserButton"       text="Edit Selected"       styleClass="btn-outline" onAction="#handleEditUser"/>
+            <Button fx:id="deleteUserButton"     text="Delete Selected"     styleClass="btn-danger" onAction="#handleDeleteUser"/>
+        </HBox>
+    </VBox>
+</HBox>

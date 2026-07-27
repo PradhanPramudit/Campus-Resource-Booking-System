@@ -3,89 +3,55 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-    booking.fxml – Phase 1 placeholder layout
-    Controller : com.campusbookingsystem.controller.BookingController
-    Description: Form for creating a new booking and listing existing ones.
-                 All data bindings will be added in Phase 2.
--->
-<BorderPane
+<VBox
         xmlns:fx="http://javafx.com/fxml/1"
         xmlns="http://javafx.com/javafx/21"
         fx:controller="com.campusbookingsystem.controller.BookingController"
-        styleClass="root-pane"
-        prefWidth="1280"
-        prefHeight="720">
+        spacing="16"
+        styleClass="dashboard-content">
+        
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
 
-    <top>
-        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
-            <padding><Insets top="0" right="30" bottom="0" left="30"/></padding>
-            <Label text="🎓 IIMS UniVerse" styleClass="navbar-brand"/>
-            <HBox HBox.hgrow="ALWAYS"/>
-            <Button fx:id="backButton" text="← Back" styleClass="btn-outline"/>
-        </HBox>
-    </top>
+    <!-- Page heading -->
+    <VBox spacing="4">
+        <Label text="Manage Bookings" styleClass="page-title"/>
+        <Label text="View and manage all resource bookings." styleClass="page-subtitle"/>
+    </VBox>
 
-    <center>
-        <HBox spacing="30">
-            <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+    <!-- Toolbar -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by Booking ID, User, or Resource" prefWidth="300" styleClass="text-field"/>
+        <ComboBox fx:id="filterComboBox" prefWidth="180" promptText="Filter Status" styleClass="combo-box"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄 Refresh" onAction="#loadBookings" styleClass="btn-outline"/>
+    </HBox>
 
-            <!-- New booking form -->
-            <VBox spacing="16" prefWidth="380" styleClass="form-card">
-                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
-                <Label text="New Booking" styleClass="page-title"/>
-
-                <VBox spacing="6">
-                    <Label text="Select Resource" styleClass="field-label"/>
-                    <ComboBox fx:id="resourceComboBox" promptText="Choose a resource" maxWidth="Infinity"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Booking Date" styleClass="field-label"/>
-                    <DatePicker fx:id="bookingDatePicker" maxWidth="Infinity"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Start Time (HH:MM)" styleClass="field-label"/>
-                    <TextField fx:id="startTimeField" promptText="e.g. 09:00"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="End Time (HH:MM)" styleClass="field-label"/>
-                    <TextField fx:id="endTimeField" promptText="e.g. 11:00"/>
-                </VBox>
-                <VBox spacing="6">
-                    <Label text="Purpose / Notes" styleClass="field-label"/>
-                    <TextField fx:id="purposeField" promptText="Optional notes"/>
-                </VBox>
-
-                <Button fx:id="submitBookingButton" text="Confirm Booking" styleClass="btn-primary" maxWidth="Infinity"/>
-                <Button fx:id="clearFormButton"     text="Clear"           styleClass="btn-outline"  maxWidth="Infinity"/>
-            </VBox>
-
-            <!-- Bookings list -->
-            <VBox spacing="12" HBox.hgrow="ALWAYS">
-                <Label text="All Bookings" styleClass="page-title"/>
-                <TableView fx:id="allBookingsTable" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="bIdCol"       text="ID"       prefWidth="120"/>
-                        <TableColumn fx:id="bUserCol"     text="User"     prefWidth="160"/>
-                        <TableColumn fx:id="bResourceCol" text="Resource" prefWidth="180"/>
-                        <TableColumn fx:id="bDateCol"     text="Date"     prefWidth="130"/>
-                        <TableColumn fx:id="bStartCol"    text="Start"    prefWidth="100"/>
-                        <TableColumn fx:id="bEndCol"      text="End"      prefWidth="100"/>
-                        <TableColumn fx:id="bStatusCol"   text="Status"   prefWidth="110"/>
-                    </columns>
-                </TableView>
-                <Button fx:id="cancelSelectedButton" text="Cancel Selected" styleClass="btn-danger"/>
-            </VBox>
-        </HBox>
-    </center>
-
-</BorderPane>
+    <!-- Bookings Table -->
+    <TableView fx:id="allBookingsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="bIdCol"       text="Booking ID"       prefWidth="120"/>
+            <TableColumn fx:id="bUserCol"     text="User"     prefWidth="160"/>
+            <TableColumn fx:id="bResourceCol" text="Resource" prefWidth="180"/>
+            <TableColumn fx:id="bDateCol"     text="Date"     prefWidth="130"/>
+            <TableColumn fx:id="bStartCol"    text="Start"    prefWidth="100"/>
+            <TableColumn fx:id="bEndCol"      text="End"      prefWidth="100"/>
+            <TableColumn fx:id="bStatusCol"   text="Status"   prefWidth="110"/>
+        </columns>
+    </TableView>
+    
+    <!-- Action buttons -->
+    <HBox spacing="12">
+        <Button fx:id="approveButton" text="✅ Approve" styleClass="btn-primary" onAction="#handleApprove"/>
+        <Button fx:id="rejectButton"  text="❌ Reject"  styleClass="btn-danger" onAction="#handleReject"/>
+        <Button fx:id="cancelButton"  text="🚫 Cancel"  styleClass="btn-outline" onAction="#handleCancel"/>
+        <Button fx:id="deleteButton"  text="🗑 Delete"  styleClass="btn-danger" onAction="#handleDelete"/>
+    </HBox>
+</VBox>

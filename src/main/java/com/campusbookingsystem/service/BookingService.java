@@ -115,6 +115,43 @@ public class BookingService {
     }
 
     /**
+     * Cancels any booking, overriding user restrictions (for Admin).
+     *
+     * @param bookingId the ID of the booking to cancel
+     * @param staffUser the admin/staff user requesting cancellation
+     * @throws FileStorageException if the data files cannot be read/written
+     * @throws IllegalArgumentException if the booking is not found or cannot be cancelled
+     */
+    public void adminCancelBooking(String bookingId, User staffUser) throws FileStorageException {
+        if (staffUser == null) {
+            throw new IllegalArgumentException("Staff user must be logged in.");
+        }
+        List<Booking> allBookings = bookingRepository.findAll();
+        Booking target = null;
+        for (Booking b : allBookings) {
+            if (b.getBookingId().equals(bookingId)) {
+                target = b;
+                break;
+            }
+        }
+        if (target == null) {
+            throw new IllegalArgumentException("Booking not found.");
+        }
+        if (target.getStatus() != BookingStatus.PENDING && target.getStatus() != BookingStatus.APPROVED) {
+            throw new IllegalArgumentException("Can only cancel PENDING or APPROVED bookings.");
+        }
+        target.setStatus(BookingStatus.CANCELLED);
+        bookingRepository.saveAll(allBookings);
+        
+        // If it was APPROVED, free up the resource
+        if (target.getStatus() == BookingStatus.APPROVED) {
+            updateResourceStatus(target.getResource().getResourceId(), ResourceStatus.AVAILABLE);
+        }
+
+        logActivity(staffUser, "Admin cancelled booking " + bookingId);
+    }
+
+    /**
      * Retrieves all bookings belonging to a specific student, and reconnects
      * the full {@link CampusResource} object so the UI can display its details.
      *
@@ -332,5 +369,26 @@ public class BookingService {
             }
         }
         return booking;
+    }
+
+    /**
+     * Deletes a booking entirely from the system.
+     *
+     * @param bookingId the ID of the booking to delete
+     * @param staffUser the staff/admin user deleting it
+     * @throws FileStorageException if the data file cannot be read/written
+     */
+    public void deleteBooking(String bookingId, User staffUser) throws FileStorageException {
+        if (staffUser == null) {
+            throw new IllegalArgumentException("Staff user must be logged in.");
+        }
+        List<Booking> allBookings = bookingRepository.findAll();
+        boolean removed = allBookings.removeIf(b -> b.getBookingId().equals(bookingId));
+        if (removed) {
+            bookingRepository.saveAll(allBookings);
+            logActivity(staffUser, "Deleted booking " + bookingId);
+        } else {
+            throw new IllegalArgumentException("Booking not found.");
+        }
     }
 }
